@@ -1,0 +1,23 @@
+supabase/functions/.env.local
+supabase/functions/.env
+.env
+.env.local
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+# Dependencias
+node_modules/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Archivos temporales de Supabase
+supabase/.temp/
+supabase/.branches/
+
+# Archivos generados
+dist/

@@ -1,0 +1,1 @@
+select to_regclass('public.whatsapp_webhook_events') as tabla;
