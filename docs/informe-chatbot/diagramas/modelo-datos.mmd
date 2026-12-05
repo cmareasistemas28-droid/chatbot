@@ -1,0 +1,18 @@
+erDiagram
+  CONVERSATION_CONTEXT ||..o{ WHATSAPP_WEBHOOK_EVENTS : "correlación lógica"
+  CONVERSATION_CONTEXT {
+    text conversation_id PK
+    jsonb state
+    timestamptz updated_at
+    timestamptz expires_at
+  }
+  WHATSAPP_WEBHOOK_EVENTS {
+    text message_id PK
+    text conversation_id
+    jsonb payload
+    text status
+    int attempts
+    text last_error
+    timestamptz received_at
+    timestamptz processed_at
+  }

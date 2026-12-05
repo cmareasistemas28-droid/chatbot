@@ -2,6 +2,8 @@ import { extractIncomingTextMessages, verifyMetaSignature } from "./meta-webhook
 import type { ChatbotService } from "../conversation/chatbot-service.ts";
 import type { WhatsAppSender } from "./whatsapp-client.ts";
 import type { WhatsAppEventStore } from "./whatsapp-event-store.ts";
+import { createInteractiveMenu } from "./interactive-menu.ts";
+import { timeOperation } from "../performance-log.ts";
 
 export interface WhatsAppHandlerDependencies {
   appSecret: string;
@@ -31,14 +33,18 @@ export async function handleWhatsAppPost(
   const messages = extractIncomingTextMessages(payload);
   let queued = 0;
   let duplicates = 0;
+  const conversationJobs = new Map<string, Promise<void>>();
   for (const message of messages) {
-    const inserted = await dependencies.eventStore.enqueue(message);
+    const inserted = await timeOperation("whatsapp.queue.enqueue", () => dependencies.eventStore.enqueue(message));
     if (!inserted) {
       duplicates += 1;
       continue;
     }
     queued += 1;
-    dependencies.waitUntil(processWhatsAppEvent(message.messageId, dependencies));
+    const previous = conversationJobs.get(message.conversationId) ?? Promise.resolve();
+    const job = previous.then(() => processWhatsAppEvent(message.messageId, dependencies));
+    conversationJobs.set(message.conversationId, job);
+    dependencies.waitUntil(job);
   }
 
   return Response.json({ received: true, queued, duplicates, ignored: messages.length === 0 });
@@ -47,7 +53,7 @@ export async function handleWhatsAppPost(
 export async function processWhatsAppEvent(messageId: string, dependencies: WhatsAppHandlerDependencies): Promise<void> {
   let event;
   try {
-    event = await dependencies.eventStore.claim(messageId);
+    event = await timeOperation("whatsapp.queue.claim", () => dependencies.eventStore.claim(messageId));
   } catch (error) {
     console.error(`No se pudo reclamar el mensaje WhatsApp ${messageId}:`, error);
     return;
@@ -55,9 +61,22 @@ export async function processWhatsAppEvent(messageId: string, dependencies: What
   if (!event) return;
 
   try {
-    const result = await dependencies.chatbot.respond(event.conversationId, event.text);
-    await dependencies.sender.sendText(event.from, result.respuestaBot);
-    await dependencies.eventStore.markSent(messageId);
+    // El payload ya se conserva en PostgreSQL y permite recuperar la imagen tras reclamar el evento.
+    const image = event.image ?? extractIncomingTextMessages(event.payload).find((message) => message.messageId === event.messageId)?.image;
+    const result = await timeOperation("chatbot.respond", () => dependencies.chatbot.respond(event.conversationId, event.text, image));
+    const menu = createInteractiveMenu(result.intent, result.respuestaBot);
+    await timeOperation("whatsapp.send", async () => {
+      if (menu && dependencies.sender.sendInteractive) {
+        if (menu.precedingText) await dependencies.sender.sendText(event.from, menu.precedingText);
+        await dependencies.sender.sendInteractive(event.from, menu.interactive);
+        for (const additional of menu.additionalInteractive ?? []) {
+          await dependencies.sender.sendInteractive(event.from, additional);
+        }
+      } else {
+        await dependencies.sender.sendText(event.from, result.respuestaBot);
+      }
+    });
+    await timeOperation("whatsapp.queue.complete", () => dependencies.eventStore.markSent(messageId));
   } catch (error) {
     const message = error instanceof Error ? error.message : "Error desconocido";
     console.error(`No se pudo procesar el mensaje WhatsApp ${messageId}:`, error);

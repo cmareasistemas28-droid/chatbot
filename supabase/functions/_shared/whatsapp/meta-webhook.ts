@@ -1,9 +1,12 @@
+import { interactiveCommand } from "./interactive-menu.ts";
+
 export interface IncomingWhatsAppMessage {
   messageId: string;
   from: string;
   text: string;
   conversationId: string;
   phoneNumberId?: string;
+  image?: { id: string };
   payload: unknown;
 }
 
@@ -12,6 +15,12 @@ interface MetaMessage {
   from?: unknown;
   type?: unknown;
   text?: { body?: unknown };
+  image?: { id?: unknown; caption?: unknown };
+  interactive?: {
+    type?: unknown;
+    button_reply?: { id?: unknown };
+    list_reply?: { id?: unknown };
+  };
 }
 
 interface MetaChangeValue {
@@ -93,17 +102,23 @@ export function extractIncomingTextMessages(payload: unknown): IncomingWhatsAppM
 
       for (const message of change.value.messages) {
         if (
-          message.type !== "text" ||
           typeof message.id !== "string" ||
-          typeof message.from !== "string" ||
-          typeof message.text?.body !== "string" ||
-          !message.text.body.trim()
+          typeof message.from !== "string"
         ) continue;
+        const isImage = message.type === "image" && typeof message.image?.id === "string" && Boolean(message.image.id.trim());
+        const reply = message.type === "interactive"
+          ? message.interactive?.type === "button_reply" ? message.interactive.button_reply
+            : message.interactive?.type === "list_reply" ? message.interactive.list_reply : undefined
+          : undefined;
+        const text = isImage ? (typeof message.image?.caption === "string" ? message.image.caption : "")
+          : message.type === "text" && typeof message.text?.body === "string" ? message.text.body : interactiveCommand(reply?.id);
+        if (!isImage && !text.trim()) continue;
 
         messages.push({
           messageId: message.id,
           from: message.from,
-          text: message.text.body,
+          text,
+          ...(isImage ? { image: { id: message.image!.id as string } } : {}),
           conversationId: `whatsapp:${message.from}`,
           phoneNumberId,
           payload,

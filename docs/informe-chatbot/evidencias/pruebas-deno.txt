@@ -1,0 +1,267 @@
+Check supabase/functions/_shared/api/catalog-cache.test.ts
+Check supabase/functions/_shared/api/categories.test.ts
+Check supabase/functions/_shared/api/ecommerce-api.test.ts
+Check supabase/functions/_shared/conversation/catalog-nlu.test.ts
+Check supabase/functions/_shared/conversation/chatbot-service.test.ts
+Check supabase/functions/_shared/conversation/context-store.test.ts
+Check supabase/functions/_shared/conversation/delivery-flow.test.ts
+Check supabase/functions/_shared/conversation/laravel.integration.test.ts
+Check supabase/functions/_shared/conversation/order-flow.test.ts
+Check supabase/functions/_shared/conversation/payment-flow.test.ts
+Check supabase/functions/_shared/conversation/payment-methods.test.ts
+Check supabase/functions/_shared/nlu/catalog-search.test.ts
+Check supabase/functions/_shared/nlu/intent-detector.test.ts
+Check supabase/functions/_shared/performance-log.test.ts
+Check supabase/functions/_shared/whatsapp/catalog-nlu-webhook.test.ts
+Check supabase/functions/_shared/whatsapp/delivery-menu.test.ts
+Check supabase/functions/_shared/whatsapp/delivery-navigation-menu.test.ts
+Check supabase/functions/_shared/whatsapp/interactive-menu.test.ts
+Check supabase/functions/_shared/whatsapp/interactive-webhook.test.ts
+Check supabase/functions/_shared/whatsapp/main-menu-navigation.test.ts
+Check supabase/functions/_shared/whatsapp/meta-webhook.test.ts
+Check supabase/functions/_shared/whatsapp/order-lookup-menu.test.ts
+Check supabase/functions/_shared/whatsapp/payment-methods-menu.test.ts
+Check supabase/functions/_shared/whatsapp/pickup-payment-menu.test.ts
+Check supabase/functions/_shared/whatsapp/product-menu.test.ts
+Check supabase/functions/_shared/whatsapp/receipt-menu.test.ts
+Check supabase/functions/_shared/whatsapp/search-menu.test.ts
+Check supabase/functions/_shared/whatsapp/whatsapp-client.test.ts
+Check supabase/functions/_shared/whatsapp/whatsapp-event-store.test.ts
+running 3 tests from ./supabase/functions/_shared/api/catalog-cache.test.ts
+caché agrupa consultas simultáneas y conserva filtros por categoría ... ok (28ms)
+caducidad no devuelve precios obsoletos y un error temporal no se guarda como catálogo válido ... ok (3ms)
+detalle de producto omite la caché para confirmar precio y stock reales ... ok (940µs)
+running 5 tests from ./supabase/functions/_shared/api/categories.test.ts
+mapea el recurso Laravel y normaliza barras de la URL ... ok (12ms)
+rechaza respuestas inesperadas sin convertirlas en catálogo vacío ... ok (979µs)
+regresión 404: usa ECOMMERCE_API_BASE_URL y rutas Laravel en español ... ok (600µs)
+árbol Laravel: prefiere hijos, conserva tres niveles y no mezcla subcategorias parciales ... ok (313µs)
+paginación del árbol sigue links.next conservando arbol y por_pagina ... ok (741µs)
+running 8 tests from ./supabase/functions/_shared/api/ecommerce-api.test.ts
+catálogo de 165 productos usa dos páginas de 100 conservando orden, filtros y caché ... ok (13ms)
+construye /categorias y /productos debajo de ECOMMERCE_API_BASE_URL ... ok (844µs)
+lee data y filtra elementos inactivos ... ok (1ms)
+convierte HTTP 500 en EcommerceApiError diagnosticable ... ok (1ms)
+convierte AbortError en error de timeout ... ok (2ms)
+productos Laravel: filtra por id de hoja y recorre todas las páginas ... ok (783µs)
+conserva los campos de Laravel necesarios para la ficha del producto ... ok (300µs)
+enlace de tienda usa slug o ID reales y rechaza plantillas inválidas ... ok (1ms)
+running 26 tests from ./supabase/functions/_shared/conversation/catalog-nlu.test.ts
+variantes de búsqueda devuelven cuatro productos reales de la dependencia sin seleccionar uno arbitrariamente ... ok (60ms)
+relato largo con memoria RAM devuelve únicamente nombres RAM y conserva el criterio al paginar ... ok (24ms)
+tienes ssd inicia una búsqueda desde el menú o una consulta de pedidos sin exigir signos ... ok (124ms)
+si Laravel no ofrece SSD, la búsqueda responde sin inventar resultados aunque tenga errores ... ok (10ms)
+modelos numéricos y palabras parciales encuentran nombres en todo el catálogo sin usar SKU ni barras ... ok (11ms)
+una búsqueda por nombre ignora la categoría actual y encuentra productos de otras categorías ... ok (8ms)
+productos nuevos con nombres no predefinidos aparecen al renovar el catálogo ... ok (4ms)
+la búsqueda no usa precio ni descripción para cambiar relevancia o completar coincidencias ... ok (10ms)
+después de boleta o factura, tienes impresoras abre una búsqueda nueva en recojo y delivery ... ok (74ms)
+marca, modelo y capacidad inequívocos abren directamente el detalle actualizado sin navegar por categorías ... ok (4ms)
+marca y producto con errores leves se resuelven sin aproximar un modelo distinto ... ok (3ms)
+productos parecidos se listan y una consulta de precio ambigua pide selección ... ok (1ms)
+el segundo → precio y stock frescos → otra capacidad conservan la intención y los IDs ... ok (2ms)
+una nueva capacidad reemplaza a la anterior en lugar de exigir ambas ... ok (1ms)
+más productos y ordinales respetan páginas de cuatro y permiten volver y regresar al menú ... ok (3ms)
+clases y subclases usan la categoría y la clase del contexto sin descargar productos ... ok (4ms)
+nombres aproximados navegan el árbol y reutilizan el filtro id_categoria existente ... ok (3ms)
+nombres de categoría y clase explícitos funcionan y faltas de contexto piden aclaración ... ok (1ms)
+precio y stock ausentes no se convierten en cero ni se inventan ... ok (1ms)
+consultas vacías de entidades y precio sin selección no descargan el catálogo ... ok (800µs)
+conversaciones y canales conservan productos distintos y menú principal limpia la búsqueda ... ok (2ms)
+búsqueda no interfiere con captura de pago ni cambia los identificadores del pedido ... ok (438µs)
+tienes ssd se conserva como texto del reporte o asesoría cuando se están capturando detalles ... ok (4ms)
+pedir más renueva búsquedas caducadas y muestra la página con precios nuevos ... ok (2ms)
+una subclase elegida por nombre sin productos mantiene sus opciones y explica el resultado vacío ... ok (2ms)
+otras formas de selección y de regreso usan el mismo producto y el mismo menú ... ok (4ms)
+running 26 tests from ./supabase/functions/_shared/conversation/chatbot-service.test.ts
+Consultar productos muestra solo categorías sin navegar a productos ... ok (18ms)
+la opción 1 del saludo abre categorías ... ok (844µs)
+fallo HTTP devuelve mensaje amigable y registra diagnóstico ... ok (2ms)
+saludos con mayúsculas y signos muestran el menú exacto sin consultar catálogo ... ok (4ms)
+opciones 2 y 3 guardan el flujo y detalles y permiten volver al menú ... ok (3ms)
+números inválidos mantienen el menú y el catálogo conserva su selección ... ok (2ms)
+opción 1 maneja catálogo vacío y permite reintentar sin salir del menú ... ok (1ms)
+opción 1 maneja error de conexión y conserva el menú para reintentar ... ok (1ms)
+Hola → 1 muestra solo categorías principales y guarda el listado sin consultar products ... ok (1ms)
+la etiqueta Explorar productos y comprar consulta solo categorías y conserva los IDs ... ok (2ms)
+navega por orden e ID, vuelve con 0 y nunca consulta productos ... ok (5ms)
+categoría → clases → subclases → productos sin saltar niveles ... ok (7ms)
+elegir producto muestra ficha y 0 vuelve a la misma página del listado ... ok (4ms)
+ficha sin campos opcionales muestra mensaje sin inventar información ... ok (1ms)
+páginas de 4 productos: M avanza, selección conserva número, N abre menú ... ok (9ms)
+selección 1 consulta el ID del primer producto y muestra solo su detalle actualizado ... ok (1ms)
+fallo del detalle conserva el listado y permite reintentar la selección ... ok (1ms)
+detalle muestra menú solicitado y permite volver con 3 o 4 ... ok (2ms)
+Comprar ahora abre el menú de entrega y conserva producto y estado ... ok (2ms)
+Recojo en tienda muestra los medios de pago y conserva producto y estado ... ok (1ms)
+listado de categorías incluye 0 para volver al menú principal ... ok (1ms)
+cada estado ofrece volver al menú y N funciona sin consultar Laravel ...
+------- post-test output -------
+Error procesando mensaje del chatbot: EcommerceApiError: No se pudo conectar con la API consultando /productos?por_pagina=100
+    at EcommerceApi.fetchData (file:///C:/Users/AREA%20DE%20SISTEMAS%20CM/Documents/ChatBot/chatbot-ecommerce/supabase/functions/_shared/api/ecommerce-api.ts:172:15)
+    at async file:///C:/Users/AREA%20DE%20SISTEMAS%20CM/Documents/ChatBot/chatbot-ecommerce/supabase/functions/_shared/api/ecommerce-api.ts:118:8
+    at async CatalogNlu.respond (file:///C:/Users/AREA%20DE%20SISTEMAS%20CM/Documents/ChatBot/chatbot-ecommerce/supabase/functions/_shared/conversation/catalog-nlu.ts:286:9)
+    at async ChatbotService.respondToMessage (file:///C:/Users/AREA%20DE%20SISTEMAS%20CM/Documents/ChatBot/chatbot-ecommerce/supabase/functions/_shared/conversation/chatbot-service.ts:228:31)
+    at async ChatbotService.respond (file:///C:/Users/AREA%20DE%20SISTEMAS%20CM/Documents/ChatBot/chatbot-ecommerce/supabase/functions/_shared/conversation/chatbot-service.ts:94:20)
+    at async file:///C:/Users/AREA%20DE%20SISTEMAS%20CM/Documents/ChatBot/chatbot-ecommerce/supabase/functions/_shared/conversation/chatbot-service.test.ts:466:20
+    at async innerWrapped (ext:cli/40_test.js:300:5)
+    at async exitSanitizer (ext:cli/40_test.js:201:27)
+    at async outerWrapped (ext:cli/40_test.js:239:22) {
+  resource: "productos?por_pagina=100",
+  kind: "network",
+  status: undefined
+}
+----- post-test output end -----
+cada estado ofrece volver al menú y N funciona sin consultar Laravel ... ok (20ms)
+mensajes vacíos y fallos de API también ofrecen volver al menú ... ok (753µs)
+subclase sin productos permite elegir otra directamente y conserva el estado ... ok (1ms)
+conversación anterior con productos vacíos interpreta el siguiente número como subclase ... ok (1ms)
+opción 5 envía el enlace del producto seleccionado y conserva navegación ... ok (2ms)
+running 1 test from ./supabase/functions/_shared/conversation/context-store.test.ts
+Supabase guarda y recupera el flujo de soporte entre instancias ... ok (60ms)
+running 4 tests from ./supabase/functions/_shared/conversation/delivery-flow.test.ts
+Delivery solicita dirección y calcula precio con IGV más S/ 6 de envío ... ok (11ms)
+Delivery comparte foto, DNI/RUC y boleta o factura con el flujo de recojo ... ok (6ms)
+Delivery permite P y N mientras espera dirección o pago ... ok (6ms)
+Delivery no acepta dirección vacía ni fabrica totales si el precio es inválido ... ok (2ms)
+running 5 tests from ./supabase/functions/_shared/conversation/laravel.integration.test.ts
+integración Laravel NLU: tienes ssd sin signos sale del visor de pedidos y responde según el catálogo real ... ignored (0ms)
+integración Laravel NLU: reconoce impresora dentro de un relato largo y lista nombres reales ... ignored (0ms)
+integración Laravel NLU: nombre real abre el detalle y consulta precio actualizado ... ignored (0ms)
+integración Laravel: Hola → 1 muestra las categorías reales de ECOMMERCE_API_BASE_URL ... ignored (0ms)
+integración Laravel: navega hasta la hoja de un producto real y muestra solo sus productos ... ignored (0ms)
+running 11 tests from ./supabase/functions/_shared/conversation/order-flow.test.ts
+ejemplo: un código PED abre exactamente el pedido solicitado ... ok (5ms)
+otros pedidos conserva orden e IDs y elegir 2 abre la laptop PED-000126 ... ok (6ms)
+reporte y asesoría se vinculan al pedido, 0 y N regresan al menú ... ok (6ms)
+búsqueda inválida o inexistente no inventa un pedido ... ok (932µs)
+disabled desactiva explícitamente los pedidos de ejemplo ... ok (1ms)
+DNI numérico abre el pedido más reciente, sin interpretarlo como código PED ... ok (15ms)
+DNI: último pedido aunque esté entregado, lista solo pendientes y selecciona el ID filtrado ... ok (5ms)
+DNI sin pendientes mantiene la salida al menú y no permite seleccionar pedidos cerrados ... ok (2ms)
+entrada inválida muestra el motivo y no solo repite la pregunta ... ok (739µs)
+PED-000125 abre el ejemplo directamente y desde otro pedido ... ok (1ms)
+sin variable de entorno PED-000125 devuelve el ejemplo solicitado ... ok (486µs)
+running 8 tests from ./supabase/functions/_shared/conversation/payment-flow.test.ts
+foto y DNI en cualquier orden solicitan tipo de comprobante y guardan pago pendiente ... ok (11ms)
+no avanza sin captura y documento válidos, no confirma pagos por texto ... ok (1ms)
+RUC permite boleta o factura y DNI rechaza la opción de factura escrita ... ok (1ms)
+resumen agradece con emojis sin afirmar una verificación que no existe ... ok (677µs)
+recojo y delivery muestran el texto solicitado con DNI o RUC sin conceder aprobación interna ... ok (6ms)
+una captura o documento diferente descarta la aprobación del comprobante anterior ... ok (735µs)
+sesión antigua de factura conserva la captura de RUC y aprobación manual ... ok (1ms)
+rastreo resume esta compra y conserva aprobación manual sin usar un pedido anterior ... ok (6ms)
+running 3 tests from ./supabase/functions/_shared/conversation/payment-methods.test.ts
+los medios de pago reutilizan cuentas existentes sin iniciar una compra ni inventar otros métodos ... ok (4ms)
+preguntar medios de pago conserva el estado, selección, dirección y comprobante en cualquier flujo ... ok (2ms)
+después de consultar cómo pagar continúan dirección y boleta con DNI sin aprobar el pago ... ok (6ms)
+running 13 tests from ./supabase/functions/_shared/nlu/catalog-search.test.ts
+errores leves de tienes se eliminan como relleno sin alterar modelo ni capacidad ... ok (3ms)
+solo el nombre identifica y clasifica: cambiar descripción, marca, categoría, SKU y barras no altera resultados ... ok (4ms)
+nombres dinámicos admiten orden libre, prefijos, abreviaturas, tildes y errores sin diccionarios de tipos ... ok (2ms)
+números y códigos se buscan dentro del nombre sin aproximar otros modelos ... ok (1ms)
+un nombre completo conserva sus palabras aunque incluya para o más de dieciséis términos ... ok (1ms)
+identifica SSD dentro de relatos extensos y conserva marca, modelo y capacidad ... ok (25ms)
+memoria RAM se identifica por el nombre y no devuelve memoria USB ni equipos que solo la mencionan ... ok (2ms)
+normalización técnica conserva USB-C, M.2, NVMe, RTX 4060, DDR4 y DDR5 ... ok (224µs)
+frases equivalentes, plurales y sinónimos extraen el mismo tipo de producto ... ok (3ms)
+entidades reales separan marca, identificador técnico y capacidad sin inventar datos ... ok (2ms)
+códigos exactos, nombres y errores leves conservan prioridad y no aproximan modelos ... ok (2ms)
+no admite coincidencias solo por una palabra cuando otros atributos contradicen la consulta ... ok (2ms)
+los modelos y capacidades parecidos mantienen múltiples coincidencias para aclaración ... ok (1ms)
+running 8 tests from ./supabase/functions/_shared/nlu/intent-detector.test.ts
+preguntas sobre cómo pagar reconocen variantes, signos y errores leves ... ok (6ms)
+preguntas de productos, precios y afirmaciones de pago no se confunden con medios de pago ... ok (4ms)
+variaciones y errores de escritura detectan categorías, clases y subclases ... ok (2ms)
+saludos con consultas, deseos y capacidades no se confunden con el menú ... ok (1ms)
+reconoce variaciones para listar categorías ... ok (542µs)
+reconoce categoría, precio y contexto de producto ... ok (628µs)
+no confunde palabras que contienen hola con saludos ... ok (542µs)
+reconoce la etiqueta del menú de exploración como listado de categorías ... ok (364µs)
+running 2 tests from ./supabase/functions/_shared/performance-log.test.ts
+mediciones habilitadas conservan resultado/error y registran solo etapa, tiempo y estado ... ok (6ms)
+mediciones deshabilitadas no generan logs ni repiten la operación ... ok (245µs)
+running 1 test from ./supabase/functions/_shared/whatsapp/catalog-nlu-webhook.test.ts
+NLU firmado conserva textos, listas antiguas, botones, deduplicación y firma de Meta ... ok (47ms)
+running 2 tests from ./supabase/functions/_shared/whatsapp/delivery-menu.test.ts
+entrega presenta recojo, delivery y menú como tres botones sin repetir opciones en el texto ... ok (1ms)
+botones de entrega firmados conservan producto y activan recojo, dirección o menú principal ... ok (17ms)
+running 2 tests from ./supabase/functions/_shared/whatsapp/delivery-navigation-menu.test.ts
+dirección y pago de delivery ofrecen dos botones que conservan la navegación firmada ... ok (23ms)
+delivery extenso conserva todos los datos antes de los dos botones ... ok (304µs)
+running 10 tests from ./supabase/functions/_shared/whatsapp/interactive-menu.test.ts
+menú principal muestra texto original completo y tres botones directos sin Ver opciones ... ok (3ms)
+saludo extenso conserva el mensaje completo antes de los tres botones directos ... ok (406µs)
+categorías conserva los nombres y muestra solo el botón Regresar al menú ... ok (365µs)
+categorías extensas conservan su texto y el catálogo vacío también ofrece botón de menú ... ok (406µs)
+clases y subclases mantienen nombres y muestran dos botones de navegación ... ok (391µs)
+subclases vacías y extensas conservan su aviso y navegación ... ok (191µs)
+detalle muestra las seis acciones en una sola lista Más opciones y conserva datos y horario ... ok (2ms)
+detalle extenso se conserva completo antes del menú con cuerpo limitado ... ok (1ms)
+textos con regreso al menú usan botón y menús incompatibles sin esa opción conservan texto ... ok (740µs)
+identificadores interactivos admiten únicamente comandos propios ... ok (122µs)
+running 4 tests from ./supabase/functions/_shared/whatsapp/interactive-webhook.test.ts
+clases enviadas a WhatsApp no repiten Regresar a categorías dentro del mensaje ... ok (15ms)
+Hola → 1 envía categorías con botón Regresar al menú y pulsarlo vuelve al inicio ... ok (18ms)
+extrae respuestas oficiales por id y conserva comandos de texto ... ok (254µs)
+webhook firmado envía menú nativo, deduplica y comprar mantiene el estado existente ... ok (5ms)
+running 3 tests from ./supabase/functions/_shared/whatsapp/main-menu-navigation.test.ts
+todos los mensajes con regreso al menú ofrecen un botón sin duplicar la opción textual ... ok (2ms)
+el regreso genérico conserva mensajes largos y no convierte otras opciones de navegación ... ok (291µs)
+el regreso genérico reúne opciones repetidas sin inventar comandos ... ok (204µs)
+running 6 tests from ./supabase/functions/_shared/whatsapp/meta-webhook.test.ts
+verifica el challenge GET de Meta ... ok (6ms)
+valida X-Hub-Signature-256 sobre el cuerpo original ... ok (1ms)
+conserva la extracción de texto e ignora estados ... ok (304µs)
+encola la recepción, responde rápido y deduplica por message.id ... ok (3ms)
+webhook firmado recibe foto, conserva metadata en payload y luego solicita comprobante ... ok (20ms)
+extrae la foto con DNI en caption y descarta imagen sin id ... ok (186µs)
+running 3 tests from ./supabase/functions/_shared/whatsapp/order-lookup-menu.test.ts
+consulta de pedidos muestra un botón de menú sin repetir la opción en el texto ... ok (2ms)
+pedidos firmados: código conserva tres botones y DNI ofrece ver pendientes en una lista ... ok (27ms)
+detalle largo conserva todos los datos y separa únicamente sus tres botones ... ok (175µs)
+running 1 test from ./supabase/functions/_shared/whatsapp/payment-methods-menu.test.ts
+WhatsApp responde medios de pago con botón de menú, conserva la selección y valida la firma ... ok (15ms)
+running 1 test from ./supabase/functions/_shared/whatsapp/pickup-payment-menu.test.ts
+pago en tienda conserva cuentas, usa emojis y permite ir al menú con un botón ... ok (4ms)
+running 3 tests from ./supabase/functions/_shared/whatsapp/product-menu.test.ts
+listado real conserva cuatro productos y muestra solo tres botones sin duplicar texto ... ok (20ms)
+listados extensos conservan datos completos antes de los controles limitados a 1024 caracteres ... ok (289µs)
+los tres botones firmados paginan y regresan al nivel correcto conservando el contexto ... ok (72ms)
+running 3 tests from ./supabase/functions/_shared/whatsapp/receipt-menu.test.ts
+menú de comprobantes largo conserva la información y ofrece solo boleta, factura y menú ... ok (1ms)
+mensajes extensos conservan información, resumen con dos botones y rastreo solo con menú ... ok (788µs)
+foto y documento ofrecen comprobantes permitidos y el agradecimiento permite rastrear o ir al menú ... ok (54ms)
+running 3 tests from ./supabase/functions/_shared/whatsapp/search-menu.test.ts
+búsqueda sin coincidencias conserva el aviso y ofrece un único botón Ir al menú principal ... ok (1ms)
+aviso de búsqueda extenso conserva el texto y el botón sin usar instrucciones de pago ... ok (270µs)
+tiene ssd sin resultados envía botón nativo y pulsarlo vuelve al menú con firma válida ... ok (19ms)
+running 1 test from ./supabase/functions/_shared/whatsapp/whatsapp-client.test.ts
+cliente envía botones y listas oficiales sin cambiar el envío de texto ...
+------- post-test output -------
+Intentando enviar respuesta a WhatsApp
+Estado de respuesta de WhatsApp: 200
+Intentando enviar respuesta a WhatsApp
+Estado de respuesta de WhatsApp: 200
+Intentando enviar respuesta a WhatsApp
+Estado de respuesta de WhatsApp: 200
+Intentando enviar respuesta a WhatsApp
+Estado de respuesta de WhatsApp: 200
+Intentando enviar respuesta a WhatsApp
+Estado de respuesta de WhatsApp: 400
+----- post-test output end -----
+cliente envía botones y listas oficiales sin cambiar el envío de texto ... ok (11ms)
+running 2 tests from ./supabase/functions/_shared/whatsapp/whatsapp-event-store.test.ts
+conserva deduplicación en el almacenamiento en memoria ... ok (542µs)
+expone diagnóstico seguro cuando Supabase REST devuelve 503 ...
+------- post-test output -------
+Supabase REST error {
+  operation: "enqueue",
+  status: 503,
+  code: "PGRST000",
+  resource: "/rest/v1/whatsapp_webhook_events"
+}
+----- post-test output end -----
+expone diagnóstico seguro cuando Supabase REST devuelve 503 ... ok (22ms)
+
+ok | 163 passed | 0 failed | 5 ignored (4s)

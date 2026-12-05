@@ -1,0 +1,22 @@
+flowchart TB
+  IN["Texto / botón / imagen"] --> N["Intención y contexto"]
+  N --> MENU["Hola / menú principal"]
+  MENU -->|"1"| CAT["Categorías / clases
+subclases"]
+  N -->|"Buscar"| LIST["4 productos por página
+M: ver más"]
+  CAT --> LIST
+  LIST -->|"Número"| DETAIL["Detalle del producto"]
+  DETAIL --> BUY["Recojo / delivery
+Dirección y total"]
+  BUY --> PROOF["Captura + DNI / RUC
+Comprobante"]
+  PROOF --> END["Resumen / rastreo local"]
+  MENU -->|"2"| ORDER["Pedido de ejemplo
+código / DNI"]
+  MENU -->|"3"| ADVISOR["Solicitud de asesor"]
+  END -.->|"N"| MENU
+  classDef main fill:#15364b,stroke:#15364b,color:#ffffff
+  classDef partial fill:#fff1db,stroke:#b98028,color:#553d1a
+  class IN,N,MENU,CAT,LIST,DETAIL,BUY,PROOF,END main
+  class ORDER,ADVISOR partial

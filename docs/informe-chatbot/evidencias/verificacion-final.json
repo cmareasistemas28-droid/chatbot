@@ -1,0 +1,48 @@
+{
+  "fecha_utc": "2026-12-04T16:04:22.793950+00:00",
+  "paginas_word": 15,
+  "paginas_pdf": 15,
+  "formato": "A4",
+  "margenes_cm": 2.54,
+  "fuente_cuerpo": "Arial 11",
+  "interlineado": 1.15,
+  "titulos_pt": 16,
+  "subtitulos_pt": 12,
+  "indice_coincide": true,
+  "tablas_nativas_word": 6,
+  "figuras_word": 4,
+  "diagramas_svg_validos": 4,
+  "fuentes_mermaid": 4,
+  "vinculos_oficiales": [
+    "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes",
+    "https://developers.facebook.com/documentation/business-messaging/whatsapp/overview",
+    "https://www.postgresql.org/docs/17/ddl-rowsecurity.html",
+    "https://www.typescriptlang.org/docs/",
+    "https://docs.deno.com/runtime/",
+    "https://supabase.com/docs/guides/functions"
+  ],
+  "revision_visual": "15 de 15 páginas renderizadas a 120 dpi e inspeccionadas; sin recortes ni superposiciones observados.",
+  "docx_abierto_por_word": true,
+  "pdf_abierto_por_pypdf_y_poppler": true,
+  "metadatos_institucionales": true,
+  "deteccion_credenciales": {
+    "token_meta": false,
+    "jwt": false,
+    "clave_privada": false,
+    "identificador_whatsapp": false,
+    "ruta_personal": false
+  },
+  "datos_personales": "No se copiaron capturas de clientes ni documentos. Los incidentes se resumieron sin identificadores.",
+  "archivos_base_sin_cambios": 59,
+  "archivos_base_modificados": [],
+  "resultados_pruebas": {
+    "aprobadas": 163,
+    "fallidas": 0,
+    "omitidas": 5
+  },
+  "red_en_pruebas": false,
+  "envios_reales": false,
+  "despliegues": false,
+  "commits": false,
+  "nota_editabilidad": "Párrafos, tablas y campos son nativos de Word; las figuras se editan mediante Mermaid o SVG complementarios."
+}

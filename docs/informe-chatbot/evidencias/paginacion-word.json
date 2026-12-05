@@ -1,0 +1,95 @@
+{
+  "pages": 15,
+  "headings": [
+    {
+      "heading": "Índice general",
+      "page": 2
+    },
+    {
+      "heading": "1. Resumen ejecutivo",
+      "page": 3
+    },
+    {
+      "heading": "2. Introducción",
+      "page": 3
+    },
+    {
+      "heading": "3. Planteamiento del problema",
+      "page": 4
+    },
+    {
+      "heading": "4. Justificación",
+      "page": 4
+    },
+    {
+      "heading": "5. Objetivo general",
+      "page": 4
+    },
+    {
+      "heading": "6. Alcance del proyecto",
+      "page": 5
+    },
+    {
+      "heading": "7. Stack tecnológico",
+      "page": 6
+    },
+    {
+      "heading": "8. Arquitectura del sistema",
+      "page": 7
+    },
+    {
+      "heading": "9. Estructura del proyecto",
+      "page": 8
+    },
+    {
+      "heading": "10. Funcionamiento del chatbot",
+      "page": 9
+    },
+    {
+      "heading": "11. Integración con Meta WhatsApp Cloud API",
+      "page": 10
+    },
+    {
+      "heading": "12. Integración con la API REST",
+      "page": 11
+    },
+    {
+      "heading": "13. Persistencia de datos",
+      "page": 11
+    },
+    {
+      "heading": "14. Seguridad del chatbot",
+      "page": 12
+    },
+    {
+      "heading": "15. Manejo de errores",
+      "page": 12
+    },
+    {
+      "heading": "16. Pruebas del chatbot",
+      "page": 13
+    },
+    {
+      "heading": "17. Despliegue del chatbot",
+      "page": 14
+    },
+    {
+      "heading": "18. Resultados obtenidos",
+      "page": 14
+    },
+    {
+      "heading": "19. Conclusiones",
+      "page": 15
+    },
+    {
+      "heading": "20. Recomendaciones",
+      "page": 15
+    },
+    {
+      "heading": "21. Referencias",
+      "page": 15
+    }
+  ],
+  "wordVersion": "16.0",
+  "readOnlyExport": true
+}

@@ -1,0 +1,18 @@
+sequenceDiagram
+  autonumber
+  participant U as Cliente
+  participant M as Meta
+  participant E as Edge
+  participant P as PostgreSQL
+  participant A as Ecommerce
+  U->>M: Mensaje
+  M->>E: POST firmado
+  E->>P: Encolar ID único
+  E-->>M: 200 recibido
+  E->>P: Claim y contexto
+  E->>A: GET catálogo
+  A-->>E: JSON data
+  E->>P: Guardar contexto
+  E->>M: POST messages
+  M-->>U: Respuesta
+  E->>P: sent o failed

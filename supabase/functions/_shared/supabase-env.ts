@@ -15,7 +15,6 @@ function readDefaultJsonKey(name: string): string {
     return "";
   }
 }
-
 /**
  * Returns a server-only key. The publishable/anon key is deliberately excluded:
  * webhook queue writes are backend operations and must not depend on client RLS.

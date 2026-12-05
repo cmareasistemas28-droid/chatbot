@@ -1,0 +1,19 @@
+{
+  "fecha_corte": "2026-12-04",
+  "zona_horaria": "America/Lima",
+  "generado_utc": "2026-12-04T15:50:13.941937+00:00",
+  "commit_base": "f0a67b7d34ace03d01a2bc9a5c323af69b3f593e",
+  "archivos_inventariados": 59,
+  "modulos_prueba": 29,
+  "resultado": {
+    "aprobadas": 163,
+    "fallidas": 0,
+    "omitidas": 5
+  },
+  "comando_pruebas": "deno test --allow-env supabase/functions/_shared",
+  "red_habilitada_en_pruebas": false,
+  "integraciones_laravel": "5 omitidas; no ejecutadas en esta auditoría",
+  "logo_en_repositorio": false,
+  "paleta_corporativa_verificada": false,
+  "observacion_git": "El árbol de trabajo contiene cambios y módulos sin seguimiento; el informe describe el contenido local, no solo HEAD."
+}

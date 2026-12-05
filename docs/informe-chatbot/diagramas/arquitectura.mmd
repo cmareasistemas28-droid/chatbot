@@ -1,0 +1,18 @@
+flowchart TB
+  U["Cliente de WhatsApp"] <--> M["Meta Cloud API"]
+  M <-->|"GET / POST / messages"| W["Edge Function
+Webhook y firma
+Cola con waitUntil"]
+  W <--> B["Servicios TypeScript
+ChatbotService y NLU
+Menús y envío"]
+  W <--> E[("PostgreSQL
+eventos")]
+  B <--> C[("PostgreSQL
+contexto")]
+  B <-->|"EcommerceApi / GET"| L["API REST
+catálogo ecommerce"]
+  classDef ext fill:#e8f1f3,stroke:#178083,color:#123849
+  classDef core fill:#15364b,stroke:#15364b,color:#ffffff
+  class U,M,L ext
+  class W,B core

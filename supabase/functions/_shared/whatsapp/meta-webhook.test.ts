@@ -44,7 +44,7 @@ Deno.test("valida X-Hub-Signature-256 sobre el cuerpo original", async () => {
   assert(!(await verifyMetaSignature(`${rawBody} `, signature, secret)));
 });
 
-Deno.test("extrae solo mensajes de texto e ignora estados", () => {
+Deno.test("conserva la extracción de texto e ignora estados", () => {
   const messages = extractIncomingTextMessages(payload);
   assertEquals(messages.length, 1);
   assertEquals(messages[0].messageId, "wamid.TEST-001");
@@ -75,4 +75,51 @@ Deno.test("encola la recepción, responde rápido y deduplica por message.id", a
 
   const second = await handleWhatsAppPost(rawBody, signature, dependencies);
   assertEquals(await second.json(), { received: true, queued: 0, duplicates: 1, ignored: false });
+});
+
+Deno.test("webhook firmado recibe foto, conserva metadata en payload y luego solicita comprobante", async()=>{
+  const { ChatbotService } = await import("../conversation/chatbot-service.ts");
+  const { InMemoryContextStore } = await import("../conversation/context-store.ts");
+  const { EcommerceApi } = await import("../api/ecommerce-api.ts");
+  const contexts = new InMemoryContextStore();
+  const conversationId="whatsapp:51999999999";
+  await contexts.save({conversationId,flow:"PICKUP_PAYMENT",selectedProduct:{id:4,name:"Impresora",price:850,stock:2},lastProducts:[],listingOffset:0,updatedAt:new Date().toISOString()});
+  const eventStore=new InMemoryWhatsAppEventStore();
+  const claim=eventStore.claim.bind(eventStore);
+  // Simula el evento reclamado de PostgreSQL: la imagen se recupera desde payload.
+  eventStore.claim=async(id)=>{const event=await claim(id);return event?{...event,image:undefined}:null;};
+  const messages=[{from:"51999999999",id:"image-1",type:"image",image:{id:"media-123"}},
+    {from:"51999999999",id:"dni-1",type:"text",text:{body:"DNI 12345678"}}];
+  const body=JSON.stringify({object:"whatsapp_business_account",entry:[{changes:[{field:"messages",value:{messages}}]}]});
+  const extracted=extractIncomingTextMessages(JSON.parse(body));
+  assertEquals(extracted[0].image,{id:"media-123"});
+  assertEquals(extracted[0].text,"");
+  const jobs:Promise<unknown>[]=[];
+  const sent:string[]=[];
+  const deps={appSecret:secret,eventStore,chatbot:new ChatbotService(new EcommerceApi("https://api.test"),contexts),
+    sender:{sendText:async(_to:string,text:string)=>{sent.push(text);}},waitUntil:(job:Promise<unknown>)=>{jobs.push(job);}};
+  const rejected=await handleWhatsAppPost(body,"sha256=invalid",deps);
+  assertEquals(rejected.status,401);
+  assertEquals(sent,[]);
+  const result=await handleWhatsAppPost(body,await createMetaSignature(body,secret),deps);
+  assertEquals(result.status,200);
+  await Promise.all(jobs);
+  assertEquals(sent.length,2);
+  assert(sent[0].includes("tu DNI"));
+  assert(sent[1].includes("¿Qué tipo de comprobante deseas recibir?"));
+  assertEquals((await contexts.get(conversationId))?.payment?.imageId,"media-123");
+  assertEquals((await contexts.get(conversationId))?.payment?.status,"pending_verification");
+  const duplicate=await handleWhatsAppPost(body,await createMetaSignature(body,secret),deps);
+  assertEquals((await duplicate.json()).duplicates,2);
+});
+
+Deno.test("extrae la foto con DNI en caption y descarta imagen sin id",()=>{
+  const p={object:"whatsapp_business_account",entry:[{changes:[{field:"messages",value:{messages:[
+    {from:"51999999999",id:"photo-caption",type:"image",image:{id:"media-id",caption:"DNI 12345678"}},
+    {from:"51999999999",id:"photo-invalid",type:"image",image:{caption:"12345678"}},
+  ]}}]}]};
+  const extracted=extractIncomingTextMessages(p);
+  assertEquals(extracted.length,1);
+  assertEquals(extracted[0].text,"DNI 12345678");
+  assertEquals(extracted[0].image?.id,"media-id");
 });

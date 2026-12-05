@@ -1,0 +1,50 @@
+M docs/whatsapp-cloud-api.md
+ M supabase/config.toml
+ M supabase/functions/.env.example
+ M supabase/functions/_shared/api/ecommerce-api.test.ts
+ M supabase/functions/_shared/api/ecommerce-api.ts
+ M supabase/functions/_shared/conversation/chatbot-service.ts
+ M supabase/functions/_shared/conversation/context-store.ts
+ M supabase/functions/_shared/nlu/intent-detector.test.ts
+ M supabase/functions/_shared/nlu/intent-detector.ts
+ M supabase/functions/_shared/nlu/normalizer.ts
+ M supabase/functions/_shared/nlu/synonyms.ts
+ M supabase/functions/_shared/supabase-env.ts
+ M supabase/functions/_shared/types.ts
+ M supabase/functions/_shared/whatsapp/meta-webhook.test.ts
+ M supabase/functions/_shared/whatsapp/meta-webhook.ts
+ M supabase/functions/_shared/whatsapp/whatsapp-client.ts
+ M supabase/functions/_shared/whatsapp/whatsapp-handler.ts
+?? docs/informe-chatbot/
+?? supabase/functions/_shared/api/catalog-cache.test.ts
+?? supabase/functions/_shared/api/categories.test.ts
+?? supabase/functions/_shared/api/orders-api.ts
+?? supabase/functions/_shared/conversation/catalog-nlu.test.ts
+?? supabase/functions/_shared/conversation/catalog-nlu.ts
+?? supabase/functions/_shared/conversation/chatbot-service.test.ts
+?? supabase/functions/_shared/conversation/context-store.test.ts
+?? supabase/functions/_shared/conversation/delivery-flow.test.ts
+?? supabase/functions/_shared/conversation/laravel.integration.test.ts
+?? supabase/functions/_shared/conversation/order-flow.test.ts
+?? supabase/functions/_shared/conversation/order-flow.ts
+?? supabase/functions/_shared/conversation/payment-flow.test.ts
+?? supabase/functions/_shared/conversation/payment-flow.ts
+?? supabase/functions/_shared/conversation/payment-methods.test.ts
+?? supabase/functions/_shared/nlu/catalog-search.test.ts
+?? supabase/functions/_shared/nlu/catalog-search.ts
+?? supabase/functions/_shared/performance-log.test.ts
+?? supabase/functions/_shared/performance-log.ts
+?? supabase/functions/_shared/whatsapp/catalog-nlu-webhook.test.ts
+?? supabase/functions/_shared/whatsapp/delivery-menu.test.ts
+?? supabase/functions/_shared/whatsapp/delivery-navigation-menu.test.ts
+?? supabase/functions/_shared/whatsapp/interactive-menu.test.ts
+?? supabase/functions/_shared/whatsapp/interactive-menu.ts
+?? supabase/functions/_shared/whatsapp/interactive-webhook.test.ts
+?? supabase/functions/_shared/whatsapp/main-menu-navigation.test.ts
+?? supabase/functions/_shared/whatsapp/order-lookup-menu.test.ts
+?? supabase/functions/_shared/whatsapp/payment-methods-menu.test.ts
+?? supabase/functions/_shared/whatsapp/pickup-payment-menu.test.ts
+?? supabase/functions/_shared/whatsapp/product-menu.test.ts
+?? supabase/functions/_shared/whatsapp/receipt-menu.test.ts
+?? supabase/functions/_shared/whatsapp/search-menu.test.ts
+?? supabase/functions/_shared/whatsapp/whatsapp-client.test.ts

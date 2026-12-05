@@ -1,0 +1,22 @@
+# Versiones y alcance de la ejecución
+Fecha de corte: 4 de diciembre de 2026, America/Lima.
+
+Comando ejecutado: deno test --allow-env supabase/functions/_shared
+No se concedió --allow-net; no se habilitaron las integraciones opt-in.
+
+Versión observada del ejecutable Deno usado:
+deno 2.9.6 (stable, release, x86_64-pc-windows-msvc)
+v8 15.0.245.2-rusty
+typescript 6.0.3
+
+Versiones declaradas en el proyecto:
+- package-lock.json: supabase 2.122.0; package.json: ^2.122.0.
+- deno.lock: @std/assert 1.0.19; @supabase/functions-js 2.118.0.
+- supabase/config.toml: PostgreSQL major_version=17; edge_runtime.deno_version=2.
+- .env.example: META_GRAPH_VERSION=v23.0 como ejemplo, no como valor productivo verificado.
+- PostgreSQL real, Docker Desktop, versión de Laravel y Graph API publicada: no verificados.
+- Microsoft Word 16.0: conversión documental; no dependencia del chatbot.
+- Mermaid 9.4.3: diagramación documental temporal; no se instaló en el repositorio.
+
+La presencia de dependencias en el lock no acredita su uso por el flujo operativo.
+No se alteraron variables de entorno, dependencias o configuración del proyecto.

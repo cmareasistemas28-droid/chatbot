@@ -1,0 +1,132 @@
+[
+  {
+    "ruta": "diagramas/arquitectura.mmd",
+    "bytes": 529,
+    "sha256": "6d917878884e34ebdf3e83bdf3aeafb92c951aa659210cddb9efb8efde37f25a"
+  },
+  {
+    "ruta": "diagramas/arquitectura.png",
+    "bytes": 171441,
+    "sha256": "adb02f20acee07da7ff7dc28359beb88bdd9d3fd5c92fbc10c44f2b89fc72d99"
+  },
+  {
+    "ruta": "diagramas/arquitectura.svg",
+    "bytes": 12026,
+    "sha256": "dc4adfc719d24efb8b2917092ff6dbd2582d25cff258f53875e3825b7eec57c4"
+  },
+  {
+    "ruta": "diagramas/flujo-conversacional.mmd",
+    "bytes": 799,
+    "sha256": "0b6d5dd985637f8efdbe9c57ca72f888b79151609470214e2cd6403e6219a523"
+  },
+  {
+    "ruta": "diagramas/flujo-conversacional.png",
+    "bytes": 215646,
+    "sha256": "8f6907b5f8357c5b5831c081b73af2117a19c5324e556c4d32598465fb5fcfa0"
+  },
+  {
+    "ruta": "diagramas/flujo-conversacional.svg",
+    "bytes": 16588,
+    "sha256": "6dad48159cb64c0d55c383540b63264841a5aad15b572e60835b499051d0cd62"
+  },
+  {
+    "ruta": "diagramas/modelo-datos.mmd",
+    "bytes": 442,
+    "sha256": "d174edcde17b9de899de4751c39177e69f6d756e4f6e12e4dfcda19e5e052ff9"
+  },
+  {
+    "ruta": "diagramas/modelo-datos.png",
+    "bytes": 101512,
+    "sha256": "63a8c0534beccfa108d16fda15f6d627de10e5387402882daccae2e852d8dd75"
+  },
+  {
+    "ruta": "diagramas/modelo-datos.svg",
+    "bytes": 18518,
+    "sha256": "7704c65ec4fac6bcf0af31fee1a76508033ee8c1637c30f918619cc80e0de623"
+  },
+  {
+    "ruta": "diagramas/secuencia-whatsapp.mmd",
+    "bytes": 431,
+    "sha256": "3728cb736b47ca7aad744840876f89112eca1c50f029b656d91ea4c68736fe8b"
+  },
+  {
+    "ruta": "diagramas/secuencia-whatsapp.png",
+    "bytes": 157293,
+    "sha256": "20b15440ac935daa617ba475070c01d1269928f752bc0bde121198f01f280f4b"
+  },
+  {
+    "ruta": "diagramas/secuencia-whatsapp.svg",
+    "bytes": 25288,
+    "sha256": "7bb98dd89f3bc93b809a2d10ed81ebe97026119bfb04d55fed6c98f3c6c2d0a0"
+  },
+  {
+    "ruta": "evidencias/estado-git-inicial.txt",
+    "bytes": 2881,
+    "sha256": "ae45fd0ff13c921934efa1401f3d3d2b45f3471069d2d49fd4e348675689fc3e"
+  },
+  {
+    "ruta": "evidencias/fuentes-repositorio.json",
+    "bytes": 1568,
+    "sha256": "85a49a09b07e8df9793236ac3db85595e898bd6273214ad071cfb4ed97245084"
+  },
+  {
+    "ruta": "evidencias/historial-git.txt",
+    "bytes": 35,
+    "sha256": "204eda20c08a4d482a50575babd2000eb7662008f9b31e3380cd4300a5459693"
+  },
+  {
+    "ruta": "evidencias/incidentes-reportados.md",
+    "bytes": 1763,
+    "sha256": "c84b07c9bf2e0a3432f9f86abc9d81ec4ac88b28216446430aa42ae459b4c83b"
+  },
+  {
+    "ruta": "evidencias/inventario-codigo.json",
+    "bytes": 12413,
+    "sha256": "97d00df58957e3290800e56e28a139209f1a814958cd62a5a47f98ada8956850"
+  },
+  {
+    "ruta": "evidencias/paginacion-word.json",
+    "bytes": 1806,
+    "sha256": "646e98c46b5525a5c8288440f7a7b187ed49d502bf040d7efe3c0175a9fc6e39"
+  },
+  {
+    "ruta": "evidencias/pruebas-deno.txt",
+    "bytes": 22272,
+    "sha256": "4c281915ddbe9fc4f0c684e815755d41e1c7b697981db7f1ba0c9bf15851baf9"
+  },
+  {
+    "ruta": "evidencias/resumen-auditoria.json",
+    "bytes": 741,
+    "sha256": "7b265f5fe3c4d40bd7fac34cb724f956858a9905d0301b7787d5b9eeb0e01826"
+  },
+  {
+    "ruta": "evidencias/trazabilidad-fuentes.md",
+    "bytes": 3964,
+    "sha256": "f1d15b3314310a575493f0c8e2759e43058ffc5ef16dc06061110b989e83bec6"
+  },
+  {
+    "ruta": "evidencias/versiones-herramientas.txt",
+    "bytes": 1155,
+    "sha256": "ff91aae011206b395f7c50d912a983959c566fef78e2bd145ab43803c6ce19f8"
+  },
+  {
+    "ruta": "Informe_Tecnico_Chatbot_CiberMax.docx",
+    "bytes": 615664,
+    "sha256": "e51ce159463a289e617d84ac39877b79974649b8adead02756f9f49c5f16bc54"
+  },
+  {
+    "ruta": "Informe_Tecnico_Chatbot_CiberMax.md",
+    "bytes": 35449,
+    "sha256": "9fa7636e9da93898efda8db6a2eecb3e56690985e8f1057868c638f47635c8eb"
+  },
+  {
+    "ruta": "Informe_Tecnico_Chatbot_CiberMax.pdf",
+    "bytes": 557714,
+    "sha256": "05c7784c17f2f53d1d3f502da4fe6b5b43ad958d33777d8b6628d17297468cf5"
+  },
+  {
+    "ruta": "README.md",
+    "bytes": 4140,
+    "sha256": "c0188098b7d9b946e285a96d7e25e0a9d00e271fdc57ee4f50b9e1a0e87a5dcf"
+  }
+]

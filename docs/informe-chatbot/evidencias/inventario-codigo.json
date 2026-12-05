@@ -1,0 +1,356 @@
+[
+  {
+    "ruta": ".gitignore",
+    "lineas": 23,
+    "sha256": "0b94ab4983fe80e6f3a2d9795b8af22dd420d7bd4337b0589deeb8ed7c5cb7cd",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "deno.json",
+    "lineas": 5,
+    "sha256": "b520ac353ae7bc22268ddfe2fe2bdee4f4a218e269ecbd66fec18fd4b32b40a6",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "deno.lock",
+    "lineas": 330,
+    "sha256": "6374317fa07e399d9df2340363cff814485cd6a0ea13d2d98ad4c417048aae49",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "package-lock.json",
+    "lineas": 249,
+    "sha256": "0c9128b18f0f03057d42233ecabc07629c4e239b4305e153a56f0e25e027e1d9",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "package.json",
+    "lineas": 16,
+    "sha256": "99b03dd4b1aeae6d046b1db4024b6893d98b1ee576d8477cfd8d7196e70a6000",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/config.toml",
+    "lineas": 427,
+    "sha256": "91d757d94aa1929d077beb7b728a0ecc853e9961f9a2a88454171aaa57bff7a1",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/.env.example",
+    "lineas": 29,
+    "sha256": "d647f61cedc25085f3107222b8473accd50c7b5b6082b3381f9b2e8be18387a0",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/api/catalog-cache.test.ts",
+    "lineas": 79,
+    "sha256": "5ff0b218b9b9fb11dabc6411b5939a9f020d3c8ba41c297b33d1d175bd7ec6b5",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/api/categories.test.ts",
+    "lineas": 81,
+    "sha256": "7b4ad47fbbeefde9e111280f6dfb7e8674370aa69ac51c0585addd8d62549e4c",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/api/ecommerce-api.test.ts",
+    "lineas": 150,
+    "sha256": "feb0a2bb49b69e9d688239aa87300d87147c8da26add1348345958ff9e7a0cbd",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/api/ecommerce-api.ts",
+    "lineas": 232,
+    "sha256": "ea49cef7a4e4158c56204dce2e3fa6328b387d6df1c9b89185374901ddda90b3",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/api/orders-api.ts",
+    "lineas": 37,
+    "sha256": "1feba3f3ed4b1b945cbfede897fe1f00c212664e93299c10cc73a059c28dadb1",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/catalog-nlu.test.ts",
+    "lineas": 739,
+    "sha256": "2c73a672366e50efb019353b29574207c764093af341f39a7468fde15186e82d",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/catalog-nlu.ts",
+    "lineas": 541,
+    "sha256": "ecf5544ada3c8b417b284300debc3bed1ea8f6044765504c8d71bed68c16b4e8",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/chatbot-service.test.ts",
+    "lineas": 559,
+    "sha256": "fff41856e7c075b5ba807dbcc238d0a591c72531463162afc751f7a0b6943838",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/chatbot-service.ts",
+    "lineas": 446,
+    "sha256": "36e21ab11d604da2d7b1af221dee3406a7e479e73869d4a2c7a80fa45ab8841a",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/context-store.test.ts",
+    "lineas": 137,
+    "sha256": "c36d9918f428c8cb85a297d00ad652babf59cbad33e90650d20a93d12a35bd00",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/context-store.ts",
+    "lineas": 72,
+    "sha256": "dbac785035214bf6e6ae6d8b72013f610fc5422793ffca8a08b07c063b0eb112",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/delivery-flow.test.ts",
+    "lineas": 84,
+    "sha256": "c347ed081bc6c000314071b8ce1ac4a290c2276fcc9c272488da6efa337ef6cf",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/laravel.integration.test.ts",
+    "lineas": 191,
+    "sha256": "b5b976b55514d3a8b5f4e6661b0445f4189f4322588f985f669774a518ca47b8",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/order-flow.test.ts",
+    "lineas": 203,
+    "sha256": "e73b78f237da9a298ffa687a1f30d7cd9fc66453a2b2da5451fa1355e9101286",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/order-flow.ts",
+    "lineas": 101,
+    "sha256": "a2b365cf1271eb1674a554ade76ead3a501ceca5a9711f5624c4d6ab905b2b6c",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/payment-flow.test.ts",
+    "lineas": 204,
+    "sha256": "ae23a2385ba0d7cc1b402dd634be8a51862b6c03377ef3c234be926261eb204b",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/payment-flow.ts",
+    "lineas": 152,
+    "sha256": "5756b753871443118d71ec48917398f4b08c7454d7575e8949e7c5b50da9190b",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/conversation/payment-methods.test.ts",
+    "lineas": 142,
+    "sha256": "837c688528b7fb6f685602238a7348aa796e64b51289770a53b1706ba58a6d57",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/nlu/catalog-search.test.ts",
+    "lineas": 411,
+    "sha256": "def2732d06bb0800827fdd070afd7b903e16a686adf327d7f2e12f70b778534c",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/nlu/catalog-search.ts",
+    "lineas": 309,
+    "sha256": "59e2ff75dc567016673b07fb3712037061a342c8b1f354c1e7fc15c33e92e082",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/nlu/intent-detector.test.ts",
+    "lineas": 166,
+    "sha256": "d72f551a5739d9ee7a8c8c1cf0053974e4dc973a7544f587f8b3388571c1ec30",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/nlu/intent-detector.ts",
+    "lineas": 193,
+    "sha256": "cc5df88c5363f8f37a2929ee44c816e4b5d45b34f83c596da7243238a4f2d230",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/nlu/normalizer.ts",
+    "lineas": 82,
+    "sha256": "665367cd4fd482cfa7bdb32c10f2f7718b89ce3ea1fb50bef0cd74dabeb29403",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/nlu/synonyms.ts",
+    "lineas": 363,
+    "sha256": "96bf4d52e8c685bd4a3b345ab1f11b081d623ff6fbea949d050c49bd314f8b88",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/performance-log.test.ts",
+    "lineas": 90,
+    "sha256": "78a43ea9b34d97fb019d52d1296d99fb5e1b2e35204591b1ae4127a085a1f2b1",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/performance-log.ts",
+    "lineas": 33,
+    "sha256": "bf6abb20f0d73b2551ea34fc5acebe69a6d53ce1e20b5890e021bb500003a926",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/supabase-env.ts",
+    "lineas": 25,
+    "sha256": "59228d1003b76b0d97c2de8352706356d080154e7da97062112f252bd6d30a0d",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/types.ts",
+    "lineas": 105,
+    "sha256": "278e75211458e8e6de7004eaeedb3646f6e61e7aa5d048f3a1fad40b7890427f",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/catalog-nlu-webhook.test.ts",
+    "lineas": 184,
+    "sha256": "3608d5ec4d0e3e9ee24783a46d626a3613166dde3a750eee6ed669794d348f53",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/delivery-menu.test.ts",
+    "lineas": 157,
+    "sha256": "b370b46b8fc5fc3600f1801298594ccd999009659eac03a65fa66a53d01cf46e",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/delivery-navigation-menu.test.ts",
+    "lineas": 175,
+    "sha256": "e96c3463e4a29513d922ce876136e45c600dc3a616b24c5bbc74011e9fe9ce6a",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/interactive-menu.test.ts",
+    "lineas": 311,
+    "sha256": "dc50dc1b5fc8fb4d0bf0aef9352da1e24342b647629dda06434a86b9df64fea0",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/interactive-menu.ts",
+    "lineas": 385,
+    "sha256": "37d425c65114269af74fb0b3443979cfc738ea41b33c895009c9bde457ab93f3",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/interactive-webhook.test.ts",
+    "lineas": 330,
+    "sha256": "2bbee12f879848d83b859ff5a9bdc145ee8b31b3fe29f3ebd37b22a7421fd530",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/main-menu-navigation.test.ts",
+    "lineas": 104,
+    "sha256": "3971aa3cac3210aeaa0666413e00019de656231fc5e1821428ba5642f0c56c69",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/meta-webhook.test.ts",
+    "lineas": 125,
+    "sha256": "c66f7676bebc3c8f0386a73e99e3a8858318b19f90d3e949715f8fe74757ea9e",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/meta-webhook.ts",
+    "lineas": 131,
+    "sha256": "8811e224f21d8113d691e028143ad8385afc93f515e1d2dee5a04ad58f41dc7f",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/order-lookup-menu.test.ts",
+    "lineas": 210,
+    "sha256": "693ee34fd0f604017c9ae0f7d9e7a91a5ac460f2b37d787b578278fb63ccd67b",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/payment-methods-menu.test.ts",
+    "lineas": 121,
+    "sha256": "693360d8ba174b53ecca749a3b69fc88e2b0b2eaffd2cc642d9c409a2a7ec7d9",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/pickup-payment-menu.test.ts",
+    "lineas": 72,
+    "sha256": "2565008b7f301418d9bcb8f080a745ca9a4862e79915d471fdcc7db7fedf0557",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/product-menu.test.ts",
+    "lineas": 245,
+    "sha256": "8c269086920d9e0a13135b79ab133f79f66b3dd160d15dd93c95779e2e05ecc7",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/receipt-menu.test.ts",
+    "lineas": 300,
+    "sha256": "fbf635beb11c286084677a43ab598beed9fc3d00dd9d26190cf226f5f179aedc",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/search-menu.test.ts",
+    "lineas": 122,
+    "sha256": "927aec433fefd0ec6ca18cb2c3d9af85ed6e9e2d4c14c08b63cd94f4c6e4d15e",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/whatsapp-client.test.ts",
+    "lineas": 95,
+    "sha256": "f0b94738e42ae398c1d42e761a26512622c2629535bf523791b39d80f376ea1d",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/whatsapp-client.ts",
+    "lineas": 66,
+    "sha256": "a931bd151858fd5ed6a6925879ff0091cfb2725e237f4155a47885ec8e407626",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/whatsapp-event-store.test.ts",
+    "lineas": 39,
+    "sha256": "c167c2bd7e26e7c9f5f7bcb826977d21816e612a4db1d60248f962cf04baa633",
+    "tipo": "prueba"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/whatsapp-event-store.ts",
+    "lineas": 172,
+    "sha256": "f06dd81f842e24236250e68748d55e3b44faa77de8f673268e1e00da30f1f51a",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/_shared/whatsapp/whatsapp-handler.ts",
+    "lineas": 89,
+    "sha256": "390d1c0031b46c907abd6e567a298b6bf7998b9cbe31be7c211faa27a5b68302",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/chatbot-webhook/deno.json",
+    "lineas": 6,
+    "sha256": "a9a29da36c2576f755dd868b9f553a02afdf7d7bccf52e97e65c7f68cf36bfef",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/functions/chatbot-webhook/index.ts",
+    "lineas": 77,
+    "sha256": "2cd4c4af6323eb3b9e1c356b49a4ebdcea9eea44481926303523da2752010ee5",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/migrations/20261102000000_create_conversation_context.sql",
+    "lineas": 10,
+    "sha256": "bb334099f4b0d340f3c26d95dd941b4673f4c791eafb49ee6ec6efd41e96efd7",
+    "tipo": "codigo_configuracion"
+  },
+  {
+    "ruta": "supabase/migrations/20261102001000_create_whatsapp_webhook_events.sql",
+    "lineas": 21,
+    "sha256": "3fd143eecc721a0170e7c9d2a72565665fb2d683458cd45dc56391d2a30a18b1",
+    "tipo": "codigo_configuracion"
+  }
+]
