@@ -5,6 +5,7 @@ import {
   tokenSimilarity,
 } from "./normalizer.ts";
 import {
+  canonicalText,
   extractEntities,
   importantTerms,
   nameQueryTerms,
@@ -12,6 +13,15 @@ import {
   searchProducts,
 } from "./catalog-search.ts";
 import type { Product } from "../types.ts";
+
+Deno.test("sinónimos del rubro se llevan al término del catálogo", () => {
+  assertEquals(canonicalText("busco un raton inalambrico"), "busco un mouse inalambrico");
+  assertEquals(canonicalText("tienen charger tipo C"), "tienen cargador tipo c");
+  assertEquals(canonicalText("tarjeta madre AM5"), "placa madre am5");
+  assert(nameQueryTerms("busco printer").includes("impresora"));
+  assert(nameQueryTerms("busco un raton").includes("mouse"));
+  assert(nameQueryTerms("Quiero un disco sólido").includes("solido"));
+});
 
 Deno.test("errores leves de tienes se eliminan como relleno sin alterar modelo ni capacidad", () => {
   for (const query of ["tines ssd", "tinen ssd", "¿TIENES, SSD?"]) {

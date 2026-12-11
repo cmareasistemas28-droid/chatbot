@@ -176,6 +176,14 @@ export const PRODUCT_SYNONYMS: Record<string, string[]> = {
   audifonos: ["auriculares", "auricular", "audifono"],
   gpu: ["tarjeta de video", "tarjeta grafica"],
   wifi: ["wi-fi"],
+  mouse: ["raton", "mause"],
+  teclado: ["keyboard"],
+  impresora: ["printer"],
+  procesador: ["cpu", "microprocesador"],
+  "disco duro": ["hdd", "disco rigido"],
+  parlante: ["bocina", "altavoz", "speaker"],
+  cargador: ["charger"],
+  "placa madre": ["motherboard", "mainboard", "tarjeta madre"],
 };
 
 export const MAIN_MENU_WORDS = [
