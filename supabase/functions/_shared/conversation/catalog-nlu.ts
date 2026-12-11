@@ -297,6 +297,12 @@ export class CatalogNlu {
 
     if (!results.length) {
       context.selectedProduct = undefined;
+      // Solo términos normalizados, no el mensaje completo (puede traer DNI o teléfonos).
+      console.info(JSON.stringify({
+        evento: "busqueda_sin_resultado",
+        terminos: search?.entities.terms ?? [],
+        categoria: scope ?? null,
+      }));
       return {
         intent: "SEARCH_PRODUCT",
         respuestaBot:

@@ -61,6 +61,12 @@ export function capacities(text: string): string[] {
 }
 
 /** Términos de producto sin equivalencias de tipos, marcas ni categorías. */
+// Solo alias de una palabra: las frases («disco solido») se conservan tal cual en nombres.
+const singleWordAliases = new Map(
+  aliases.filter((alias) => !normalizeSearchText(alias.value).includes(" "))
+    .map((alias) => [normalizeSearchText(alias.value), alias.canonical]),
+);
+
 export function nameQueryTerms(message: string): string[] {
   const controls = [
     ...SEARCH_WORDS,
@@ -72,7 +78,9 @@ export function nameQueryTerms(message: string): string[] {
   ];
   return [
     ...new Set(
-      normalizeSearchText(message).split(" ").filter((token) =>
+      normalizeSearchText(message).split(" ").map((token) =>
+        singleWordAliases.get(token) ?? token
+      ).filter((token) =>
         token && !FILLER_WORDS.has(token) &&
         !controls.some((word) =>
           tokenSimilarity(token, word) === SEARCH_CONFIG.fuzzy.score
