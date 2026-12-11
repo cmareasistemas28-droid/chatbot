@@ -50,7 +50,7 @@ Deno.test("saludos con mayúsculas y signos muestran el menú exacto sin consult
   const store = new InMemoryContextStore();
   const bot = new ChatbotService(api, store);
   const expected = "*¡Hola! 👋🤖 Bienvenido a la tienda (Ciber-Max) 🛒💻*\n\n¡Qué gusto saludarte! 💚 Soy tu asistente virtual y estoy aquí para ayudarte a encontrar lo que necesitas, consultar tu pedido o hablar con un asesor. 🤝\n\n¿En qué puedo ayudarte hoy? 😊\n\n1. Explorar productos y comprar.\n2. Consultar pedido o problema.\n3. Hablar con un asesor.\n\n👉 *Elige un número.*";
-  for (const greeting of ["Hola", "¡HOLA! 👋", "bUeNaS!!!", "¡Buenos días!", "Buenas tardes", "BUENAS NOCHES", "¿Qué tal?", "Saludos"]) {
+  for (const greeting of ["Hola", "¡HOLA! 👋", "bUeNaS!!!", "¡Buenos días!", "Buenas tardes", "BUENAS NOCHES", "¿Qué tal?", "Saludos", "hoal", "holaa"]) {
     assertEquals(await bot.respond("greeting", greeting), { intent: "GREETING", respuestaBot: expected });
     assertEquals((await store.get("greeting"))?.flow, "MAIN_MENU");
   }

@@ -27,6 +27,22 @@ export function normalizeSearchText(value: string): string {
     .replace(/\s+/g, " ").trim();
 }
 
+/** Clave de sonido para español: equipara b/v, ll/y, c/s/z, k/qu/c, h muda y letras dobles. Solo para comparar. */
+export function phoneticKey(word: string): string {
+  return word
+    .replace(/h/g, "")
+    .replace(/qu/g, "k")
+    .replace(/gu(?=[ei])/g, "g")
+    .replace(/ll/g, "y")
+    .replace(/c(?=[ei])/g, "s")
+    .replace(/c/g, "k")
+    .replace(/z/g, "s")
+    .replace(/v/g, "b")
+    .replace(/w/g, "u")
+    .replace(/g(?=[ei])/g, "j")
+    .replace(/(.)\1+/g, "$1");
+}
+
 /** Distancia acotada: nunca se aplica corrección aproximada a códigos que contienen números. */
 export function editDistance(left: string, right: string, limit = 2): number {
   if (Math.abs(left.length - right.length) > limit) return limit + 1;
@@ -69,6 +85,11 @@ export function tokenSimilarity(query: string, candidate: string): number {
   if (query.length >= 4 && candidate.startsWith(query)) {
     return SEARCH_CONFIG.fuzzy.partialScore;
   }
+  // Errores de sonido («yave» por «llave», «vocina» por «bocina»), sin contar como dos errores.
+  if (
+    Math.min(query.length, candidate.length) >= 4 &&
+    phoneticKey(query) === phoneticKey(candidate)
+  ) return SEARCH_CONFIG.fuzzy.score;
   if (
     Math.min(query.length, candidate.length) < SEARCH_CONFIG.fuzzy.minimumLength
   ) return 0;

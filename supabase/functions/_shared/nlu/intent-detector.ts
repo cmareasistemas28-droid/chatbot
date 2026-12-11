@@ -1,5 +1,10 @@
 import type { Category, DetectionResult, Product } from "../types.ts";
-import { containsAny, normalizeText, tokenSimilarity } from "./normalizer.ts";
+import {
+  containsAny,
+  editDistance,
+  normalizeText,
+  tokenSimilarity,
+} from "./normalizer.ts";
 import { canonicalText, importantTerms } from "./catalog-search.ts";
 import {
   CATEGORY_WORDS,
@@ -109,10 +114,26 @@ export function detectIntent(
     return { intent: "LIST_CATEGORIES", confidence: 0.99 };
   }
   const terms = importantTerms(message);
+  // Palabras de saludo sueltas (sin «que» ni «tal», para no confundir «que precio tiene»); tolera errores como «hoal».
+  const greetingTokens = GREETING_WORDS.flatMap((greeting) =>
+    normalizeText(greeting).split(" ")
+  ).filter((token) => token !== "que" && token !== "tal");
+  // Un error de escritura: letra cambiada o sobrante, o dos letras intercambiadas («hoal»).
+  const isGreetingToken = (token: string) =>
+    greetingTokens.some((word) =>
+      token === word ||
+      (word.length >= 4 && token.length >= 4 && token[0] === word[0] &&
+        (editDistance(token, word, 1) <= 1 ||
+          [...token].sort().join("") === [...word].sort().join("")))
+    );
+  // «que tal» solo cuenta como frase completa.
+  const hasQueTal = /\bque tal\b/.test(normalizeText(message));
+  const words = normalizeText(message).replace(/\bque tal\b/g, " ").split(" ")
+    .filter(Boolean);
   if (
-    GREETING_WORDS.some((greeting) =>
-      ` ${text} `.includes(` ${normalizeText(greeting)} `)
-    ) && !terms.length
+    (hasQueTal || words.some(isGreetingToken)) &&
+    !importantTerms(words.filter((token) => !isGreetingToken(token)).join(" "))
+      .length
   ) return { intent: "GREETING", confidence: 0.99 };
   if (containsAny(text, MORE_WORDS) && !terms.length) {
     return { intent: "SHOW_MORE", confidence: 0.98 };
