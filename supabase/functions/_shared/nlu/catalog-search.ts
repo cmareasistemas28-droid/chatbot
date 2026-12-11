@@ -67,6 +67,14 @@ const singleWordAliases = new Map(
     .map((alias) => [normalizeSearchText(alias.value), alias.canonical]),
 );
 
+// Alias exacto o con un error de escritura («ratno» por «raton»).
+function canonicalToken(token: string): string {
+  return singleWordAliases.get(token) ??
+    [...singleWordAliases].find(([alias]) =>
+      tokenSimilarity(token, alias) === SEARCH_CONFIG.fuzzy.score
+    )?.[1] ?? token;
+}
+
 export function nameQueryTerms(message: string): string[] {
   const controls = [
     ...SEARCH_WORDS,
@@ -78,9 +86,9 @@ export function nameQueryTerms(message: string): string[] {
   ];
   return [
     ...new Set(
-      normalizeSearchText(message).split(" ").map((token) =>
-        singleWordAliases.get(token) ?? token
-      ).filter((token) =>
+      normalizeSearchText(message).split(" ").map(canonicalToken).filter((
+        token,
+      ) =>
         token && !FILLER_WORDS.has(token) &&
         !controls.some((word) =>
           tokenSimilarity(token, word) === SEARCH_CONFIG.fuzzy.score

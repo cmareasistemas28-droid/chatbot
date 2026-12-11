@@ -14,6 +14,13 @@ import {
 } from "./catalog-search.ts";
 import type { Product } from "../types.ts";
 
+Deno.test("tolerancia por sonido y alias con error de escritura, sin confundir palabras cortas", () => {
+  assertEquals(tokenSimilarity("yave", "llave"), 0.65);
+  assertEquals(tokenSimilarity("vocina", "bocina"), 0.65);
+  assertEquals(tokenSimilarity("cola", "hola"), 0);
+  assertEquals(nameQueryTerms("busco ratno"), ["mouse"]);
+});
+
 Deno.test("sinónimos del rubro se llevan al término del catálogo", () => {
   assertEquals(canonicalText("busco un raton inalambrico"), "busco un mouse inalambrico");
   assertEquals(canonicalText("tienen charger tipo C"), "tienen cargador tipo c");
