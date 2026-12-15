@@ -105,6 +105,22 @@ export class ChatbotService {
     if (!trimmedMessage && !image) return { intent: "UNKNOWN", respuestaBot: "Escribe una consulta para poder ayudarte." };
 
     try {
+      // El mensaje de la app llega con "Precio:", que el detector tomaría como CHECK_PRICE.
+      const reference = /Ref:\s*P-(\d+)/i.exec(message);
+      if (reference) {
+        const product = await this.api.getProduct(reference[1]);
+        if (product.active === false) {
+          return { intent: "SEARCH_PRODUCT", respuestaBot: "Este producto ya no está disponible. Prueba otra búsqueda o escribe «ver categorías»." };
+        }
+        context.selectedProduct = product;
+        context.lastProducts = [product];
+        context.listingOffset = 0;
+        context.flow = "PRODUCT_DETAIL";
+        context.lastIntent = "PRODUCT_DETAIL";
+        context.updatedAt = new Date().toISOString();
+        await this.contextStore.save(context);
+        return { intent: "PRODUCT_DETAIL", respuestaBot: productDetails(product) };
+      }
       const quickDetection = detectIntent(trimmedMessage);
       if (quickDetection.intent === "GREETING" || ["menu", "n"].includes(normalizeText(trimmedMessage))) {
         context.flow = "MAIN_MENU";

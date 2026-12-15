@@ -362,6 +362,39 @@ Deno.test("selección 1 consulta el ID del primer producto y muestra solo su det
   assertEquals((await store.get("fresh"))?.selectedProduct?.id, 40);
 });
 
+Deno.test("Ref: P-<id> abre la ficha con precio y stock del servidor", async () => {
+  const urls: string[] = [];
+  const api = new EcommerceApi("https://api.test", 1000, async (url) => {
+    urls.push(String(url));
+    return Response.json({ data: { id_producto: 165, nombre: "Producto del servidor",
+      precio_final: 69, stock_libre: 4, descripcion: "Detalle real", activo: true } });
+  });
+  const store = new InMemoryContextStore();
+  const result = await new ChatbotService(api, store).respond(
+    "referencia",
+    "Hola 👋 Quiero comprar este producto: Producto viejo · Precio: S/ 1.00 · Ref: P-165",
+  );
+  assertEquals(urls, ["https://api.test/productos/165"]);
+  assertEquals(result.intent, "PRODUCT_DETAIL");
+  for (const text of ["Producto del servidor", "S/ 69.00", "4 unidades", "Detalle real", "1. Comprar ahora"]) {
+    assertStringIncludes(result.respuestaBot, text);
+  }
+  assertEquals(result.respuestaBot.includes("S/ 1.00"), false);
+  assertEquals((await store.get("referencia"))?.selectedProduct?.id, 165);
+  assertEquals((await store.get("referencia"))?.flow, "PRODUCT_DETAIL");
+});
+
+Deno.test("Ref: P-<id> de producto inactivo no abre la compra", async () => {
+  const api = new EcommerceApi("https://api.test", 1000, async () =>
+    Response.json({ data: { id_producto: 165, nombre: "Producto viejo", precio_final: 1,
+      stock_libre: 0, activo: false } }));
+  const result = await new ChatbotService(api, new InMemoryContextStore()).respond(
+    "inactivo", "Quiero comprar este producto · Ref: P-165",
+  );
+  assertEquals(result.intent, "SEARCH_PRODUCT");
+  assertStringIncludes(result.respuestaBot, "ya no está disponible");
+});
+
 Deno.test("fallo del detalle conserva el listado y permite reintentar la selección", async () => {
   const store = new InMemoryContextStore();
   await store.save({ conversationId: "detail-error", flow: "PRODUCTS", lastProducts: [{ id: 40, name: "Producto", price: 10, stock: 1 }], listingOffset: 0, updatedAt: new Date().toISOString() });
