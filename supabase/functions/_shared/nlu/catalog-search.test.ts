@@ -30,6 +30,15 @@ Deno.test("sinónimos del rubro se llevan al término del catálogo", () => {
   assert(nameQueryTerms("Quiero un disco sólido").includes("solido"));
 });
 
+Deno.test("sinónimos de foco, cámara y adaptador wifi se llevan al término del catálogo", () => {
+  assert(canonicalText("busco una bombilla LED").includes(" foco "));
+  assertEquals(canonicalText("tienen ampolleta inteligente"), "tienen foco inteligente");
+  assertEquals(canonicalText("quiero cctv para casa"), "quiero camara para casa");
+  assertEquals(canonicalText("busco antena wifi USB"), "busco adaptador wifi usb");
+  assert(nameQueryTerms("busco una bombilla").includes("foco"));
+  assert(nameQueryTerms("camara de vigilancia").includes("camara"));
+});
+
 Deno.test("errores leves de tienes se eliminan como relleno sin alterar modelo ni capacidad", () => {
   for (const query of ["tines ssd", "tinen ssd", "¿TIENES, SSD?"]) {
     assertEquals(importantTerms(query), ["ssd"]);
