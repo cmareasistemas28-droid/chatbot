@@ -39,6 +39,20 @@ Deno.test("sinónimos de foco, cámara y adaptador wifi se llevan al término de
   assert(nameQueryTerms("camara de vigilancia").includes("camara"));
 });
 
+Deno.test("ruteador, conmutador y micro sd encuentran los productos del catálogo de Render", () => {
+  const catalogo: Product[] = [
+    { id: 1, name: "Router N300 con 3 antenas", price: 100, stock: 2 },
+    { id: 2, name: "Switch de 8 puertos Gigabit", price: 80, stock: 3 },
+    { id: 3, name: "Memoria microSD 128 GB clase 10", price: 40, stock: 4 },
+  ];
+  const idsRender = (message: string) =>
+    searchProducts(message, catalogo).matches.map((match) => match.product.id);
+  assert(idsRender("busco un ruteador").includes(1));
+  assert(idsRender("tienen ruteadores").includes(1));
+  assert(idsRender("tienen conmutadores").includes(2));
+  assert(idsRender("busco micro sd").includes(3));
+});
+
 Deno.test("errores leves de tienes se eliminan como relleno sin alterar modelo ni capacidad", () => {
   for (const query of ["tines ssd", "tinen ssd", "¿TIENES, SSD?"]) {
     assertEquals(importantTerms(query), ["ssd"]);

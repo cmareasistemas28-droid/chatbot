@@ -1,12 +1,4 @@
-﻿# Evidencia de pruebas Deno - 2026-12-15
-$ deno test --allow-env supabase/functions/_shared
-deno : [0m[32mCheck[0m supabase/functions/_shared/api/catalog-cache.test.ts
-En línea: 3 Carácter: 1
-+ deno test --allow-env supabase/functions/_shared *> $env:TEMP\ciberma ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ([0m[32mCheck...g-cache.test.ts:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
+[0m[32mCheck[0m supabase/functions/_shared/api/catalog-cache.test.ts
 [0m[32mCheck[0m supabase/functions/_shared/api/categories.test.ts
 [0m[32mCheck[0m supabase/functions/_shared/api/ecommerce-api.test.ts
 [0m[32mCheck[0m supabase/functions/_shared/conversation/catalog-nlu.test.ts
@@ -36,98 +28,98 @@ En línea: 3 Carácter: 1
 [0m[32mCheck[0m supabase/functions/_shared/whatsapp/whatsapp-client.test.ts
 [0m[32mCheck[0m supabase/functions/_shared/whatsapp/whatsapp-event-store.test.ts
 [0m[38;5;245mrunning 3 tests from ./supabase/functions/_shared/api/catalog-cache.test.ts[0m
-cach├® agrupa consultas simult├íneas y conserva filtros por categor├¡a ... [0m[32mok[0m [0m[38;5;245m(36ms)[0m
-caducidad no devuelve precios obsoletos y un error temporal no se guarda como cat├ílogo v├ílido ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
-detalle de producto omite la cach├® para confirmar precio y stock reales ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+caché agrupa consultas simultáneas y conserva filtros por categoría ... [0m[32mok[0m [0m[38;5;245m(32ms)[0m
+caducidad no devuelve precios obsoletos y un error temporal no se guarda como catálogo válido ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+detalle de producto omite la caché para confirmar precio y stock reales ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
 [0m[38;5;245mrunning 5 tests from ./supabase/functions/_shared/api/categories.test.ts[0m
-mapea el recurso Laravel y normaliza barras de la URL ... [0m[32mok[0m [0m[38;5;245m(20ms)[0m
-rechaza respuestas inesperadas sin convertirlas en cat├ílogo vac├¡o ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-regresi├│n 404: usa ECOMMERCE_API_BASE_URL y rutas Laravel en espa├▒ol ... [0m[32mok[0m [0m[38;5;245m(997┬Ás)[0m
-├írbol Laravel: prefiere hijos, conserva tres niveles y no mezcla subcategorias parciales ... [0m[32mok[0m [0m[38;5;245m(594┬Ás)[0m
-paginaci├│n del ├írbol sigue links.next conservando arbol y por_pagina ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+mapea el recurso Laravel y normaliza barras de la URL ... [0m[32mok[0m [0m[38;5;245m(25ms)[0m
+rechaza respuestas inesperadas sin convertirlas en catálogo vacío ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+regresión 404: usa ECOMMERCE_API_BASE_URL y rutas Laravel en español ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+árbol Laravel: prefiere hijos, conserva tres niveles y no mezcla subcategorias parciales ... [0m[32mok[0m [0m[38;5;245m(567µs)[0m
+paginación del árbol sigue links.next conservando arbol y por_pagina ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
 [0m[38;5;245mrunning 8 tests from ./supabase/functions/_shared/api/ecommerce-api.test.ts[0m
-cat├ílogo de 165 productos usa dos p├íginas de 100 conservando orden, filtros y cach├® ... [0m[32mok[0m [0m[38;5;245m(17ms)[0m
-construye /categorias y /productos debajo de ECOMMERCE_API_BASE_URL ... [0m[32mok[0m [0m[38;5;245m(955┬Ás)[0m
-lee data y filtra elementos inactivos ... [0m[32mok[0m [0m[38;5;245m(771┬Ás)[0m
+catálogo de 165 productos usa dos páginas de 100 conservando orden, filtros y caché ... [0m[32mok[0m [0m[38;5;245m(38ms)[0m
+construye /categorias y /productos debajo de ECOMMERCE_API_BASE_URL ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+lee data y filtra elementos inactivos ... [0m[32mok[0m [0m[38;5;245m(808µs)[0m
 convierte HTTP 500 en EcommerceApiError diagnosticable ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-convierte AbortError en error de timeout ... [0m[32mok[0m [0m[38;5;245m(895┬Ás)[0m
-productos Laravel: filtra por id de hoja y recorre todas las p├íginas ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-conserva los campos de Laravel necesarios para la ficha del producto ... [0m[32mok[0m [0m[38;5;245m(504┬Ás)[0m
-enlace de tienda usa slug o ID reales y rechaza plantillas inv├ílidas ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+convierte AbortError en error de timeout ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+productos Laravel: filtra por id de hoja y recorre todas las páginas ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+conserva los campos de Laravel necesarios para la ficha del producto ... [0m[32mok[0m [0m[38;5;245m(477µs)[0m
+enlace de tienda usa slug o ID reales y rechaza plantillas inválidas ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
 [0m[38;5;245mrunning 26 tests from ./supabase/functions/_shared/conversation/catalog-nlu.test.ts[0m
-variantes de b├║squeda devuelven cuatro productos reales de la dependencia sin seleccionar uno arbitrariamente ... [0m[32mok[0m [0m[38;5;245m(77ms)[0m
-relato largo con memoria RAM devuelve ├║nicamente nombres RAM y conserva el criterio al paginar ... [0m[32mok[0m [0m[38;5;245m(27ms)[0m
-tienes ssd inicia una b├║squeda desde el men├║ o una consulta de pedidos sin exigir signos ... [0m[32mok[0m [0m[38;5;245m(128ms)[0m
-si Laravel no ofrece SSD, la b├║squeda responde sin inventar resultados aunque tenga errores ...
+variantes de búsqueda devuelven cuatro productos reales de la dependencia sin seleccionar uno arbitrariamente ... [0m[32mok[0m [0m[38;5;245m(100ms)[0m
+relato largo con memoria RAM devuelve únicamente nombres RAM y conserva el criterio al paginar ... [0m[32mok[0m [0m[38;5;245m(44ms)[0m
+tienes ssd inicia una búsqueda desde el menú o una consulta de pedidos sin exigir signos ... [0m[32mok[0m [0m[38;5;245m(155ms)[0m
+si Laravel no ofrece SSD, la búsqueda responde sin inventar resultados aunque tenga errores ...
 [0m[38;5;245m------- post-test output -------[0m
 {"evento":"busqueda_sin_resultado","terminos":["ssd"],"categoria":null}
 {"evento":"busqueda_sin_resultado","terminos":["ssd"],"categoria":null}
 {"evento":"busqueda_sin_resultado","terminos":["ssd"],"categoria":null}
 [0m[38;5;245m----- post-test output end -----[0m
-si Laravel no ofrece SSD, la b├║squeda responde sin inventar resultados aunque tenga errores ... [0m[32mok[0m [0m[38;5;245m(11ms)[0m
-modelos num├®ricos y palabras parciales encuentran nombres en todo el cat├ílogo sin usar SKU ni barras ...
+si Laravel no ofrece SSD, la búsqueda responde sin inventar resultados aunque tenga errores ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
+modelos numéricos y palabras parciales encuentran nombres en todo el catálogo sin usar SKU ni barras ...
 [0m[38;5;245m------- post-test output -------[0m
 {"evento":"busqueda_sin_resultado","terminos":["k-nv2-1tb"],"categoria":null}
 {"evento":"busqueda_sin_resultado","terminos":["1234567890123"],"categoria":null}
 [0m[38;5;245m----- post-test output end -----[0m
-modelos num├®ricos y palabras parciales encuentran nombres en todo el cat├ílogo sin usar SKU ni barras ... [0m[32mok[0m [0m[38;5;245m(14ms)[0m
-una b├║squeda por nombre ignora la categor├¡a actual y encuentra productos de otras categor├¡as ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
-productos nuevos con nombres no predefinidos aparecen al renovar el cat├ílogo ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
-la b├║squeda no usa precio ni descripci├│n para cambiar relevancia o completar coincidencias ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
-despu├®s de boleta o factura, tienes impresoras abre una b├║squeda nueva en recojo y delivery ...
+modelos numéricos y palabras parciales encuentran nombres en todo el catálogo sin usar SKU ni barras ... [0m[32mok[0m [0m[38;5;245m(19ms)[0m
+una búsqueda por nombre ignora la categoría actual y encuentra productos de otras categorías ... [0m[32mok[0m [0m[38;5;245m(16ms)[0m
+productos nuevos con nombres no predefinidos aparecen al renovar el catálogo ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
+la búsqueda no usa precio ni descripción para cambiar relevancia o completar coincidencias ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
+después de boleta o factura, tienes impresoras abre una búsqueda nueva en recojo y delivery ...
 [0m[38;5;245m------- post-test output -------[0m
 {"evento":"busqueda_sin_resultado","terminos":["monitores"],"categoria":null}
 {"evento":"busqueda_sin_resultado","terminos":["monitores"],"categoria":null}
 {"evento":"busqueda_sin_resultado","terminos":["monitores"],"categoria":null}
 {"evento":"busqueda_sin_resultado","terminos":["monitores"],"categoria":null}
 [0m[38;5;245m----- post-test output end -----[0m
-despu├®s de boleta o factura, tienes impresoras abre una b├║squeda nueva en recojo y delivery ... [0m[32mok[0m [0m[38;5;245m(187ms)[0m
-marca, modelo y capacidad inequ├¡vocos abren directamente el detalle actualizado sin navegar por categor├¡as ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
+después de boleta o factura, tienes impresoras abre una búsqueda nueva en recojo y delivery ... [0m[32mok[0m [0m[38;5;245m(284ms)[0m
+marca, modelo y capacidad inequívocos abren directamente el detalle actualizado sin navegar por categorías ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
 marca y producto con errores leves se resuelven sin aproximar un modelo distinto ...
 [0m[38;5;245m------- post-test output -------[0m
 {"evento":"busqueda_sin_resultado","terminos":["ssd","kingston","nv9","1tb"],"categoria":null}
 [0m[38;5;245m----- post-test output end -----[0m
-marca y producto con errores leves se resuelven sin aproximar un modelo distinto ... [0m[32mok[0m [0m[38;5;245m(19ms)[0m
-productos parecidos se listan y una consulta de precio ambigua pide selecci├│n ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
-el segundo ÔåÆ precio y stock frescos ÔåÆ otra capacidad conservan la intenci├│n y los IDs ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+marca y producto con errores leves se resuelven sin aproximar un modelo distinto ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
+productos parecidos se listan y una consulta de precio ambigua pide selección ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+el segundo → precio y stock frescos → otra capacidad conservan la intención y los IDs ... [0m[32mok[0m [0m[38;5;245m(17ms)[0m
 una nueva capacidad reemplaza a la anterior en lugar de exigir ambas ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
-m├ís productos y ordinales respetan p├íginas de cuatro y permiten volver y regresar al men├║ ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
-clases y subclases usan la categor├¡a y la clase del contexto sin descargar productos ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
-nombres aproximados navegan el ├írbol y reutilizan el filtro id_categoria existente ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
-nombres de categor├¡a y clase expl├¡citos funcionan y faltas de contexto piden aclaraci├│n ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
-precio y stock ausentes no se convierten en cero ni se inventan ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
-consultas vac├¡as de entidades y precio sin selecci├│n no descargan el cat├ílogo ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-conversaciones y canales conservan productos distintos y men├║ principal limpia la b├║squeda ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
-b├║squeda no interfiere con captura de pago ni cambia los identificadores del pedido ... [0m[32mok[0m [0m[38;5;245m(675┬Ás)[0m
-tienes ssd se conserva como texto del reporte o asesor├¡a cuando se est├ín capturando detalles ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
-pedir m├ís renueva b├║squedas caducadas y muestra la p├ígina con precios nuevos ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
-una subclase elegida por nombre sin productos mantiene sus opciones y explica el resultado vac├¡o ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
-otras formas de selecci├│n y de regreso usan el mismo producto y el mismo men├║ ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
+más productos y ordinales respetan páginas de cuatro y permiten volver y regresar al menú ... [0m[32mok[0m [0m[38;5;245m(13ms)[0m
+clases y subclases usan la categoría y la clase del contexto sin descargar productos ... [0m[32mok[0m [0m[38;5;245m(14ms)[0m
+nombres aproximados navegan el árbol y reutilizan el filtro id_categoria existente ... [0m[32mok[0m [0m[38;5;245m(13ms)[0m
+nombres de categoría y clase explícitos funcionan y faltas de contexto piden aclaración ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+precio y stock ausentes no se convierten en cero ni se inventan ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+consultas vacías de entidades y precio sin selección no descargan el catálogo ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+conversaciones y canales conservan productos distintos y menú principal limpia la búsqueda ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
+búsqueda no interfiere con captura de pago ni cambia los identificadores del pedido ... [0m[32mok[0m [0m[38;5;245m(418µs)[0m
+tienes ssd se conserva como texto del reporte o asesoría cuando se están capturando detalles ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
+pedir más renueva búsquedas caducadas y muestra la página con precios nuevos ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
+una subclase elegida por nombre sin productos mantiene sus opciones y explica el resultado vacío ... [0m[32mok[0m [0m[38;5;245m(12ms)[0m
+otras formas de selección y de regreso usan el mismo producto y el mismo menú ... [0m[32mok[0m [0m[38;5;245m(20ms)[0m
 [0m[38;5;245mrunning 28 tests from ./supabase/functions/_shared/conversation/chatbot-service.test.ts[0m
-Consultar productos muestra solo categor├¡as sin navegar a productos ... [0m[32mok[0m [0m[38;5;245m(22ms)[0m
-la opci├│n 1 del saludo abre categor├¡as ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
-fallo HTTP devuelve mensaje amigable y registra diagn├│stico ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-saludos con may├║sculas y signos muestran el men├║ exacto sin consultar cat├ílogo ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
-opciones 2 y 3 guardan el flujo y detalles y permiten volver al men├║ ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
-n├║meros inv├ílidos mantienen el men├║ y el cat├ílogo conserva su selecci├│n ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
-opci├│n 1 maneja cat├ílogo vac├¡o y permite reintentar sin salir del men├║ ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-opci├│n 1 maneja error de conexi├│n y conserva el men├║ para reintentar ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
-Hola ÔåÆ 1 muestra solo categor├¡as principales y guarda el listado sin consultar products ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-la etiqueta Explorar productos y comprar consulta solo categor├¡as y conserva los IDs ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
-navega por orden e ID, vuelve con 0 y nunca consulta productos ... [0m[32mok[0m [0m[38;5;245m(11ms)[0m
-categor├¡a ÔåÆ clases ÔåÆ subclases ÔåÆ productos sin saltar niveles ... [0m[32mok[0m [0m[38;5;245m(20ms)[0m
-elegir producto muestra ficha y 0 vuelve a la misma p├ígina del listado ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
-ficha sin campos opcionales muestra mensaje sin inventar informaci├│n ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-p├íginas de 4 productos: M avanza, selecci├│n conserva n├║mero, N abre men├║ ... [0m[32mok[0m [0m[38;5;245m(16ms)[0m
-selecci├│n 1 consulta el ID del primer producto y muestra solo su detalle actualizado ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-Ref: P-<id> abre la ficha con precio y stock del servidor ... [0m[32mok[0m [0m[38;5;245m(654┬Ás)[0m
-Ref: P-<id> de producto inactivo no abre la compra ... [0m[32mok[0m [0m[38;5;245m(338┬Ás)[0m
-fallo del detalle conserva el listado y permite reintentar la selecci├│n ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-detalle muestra men├║ solicitado y permite volver con 3 o 4 ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
-Comprar ahora abre el men├║ de entrega y conserva producto y estado ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-Recojo en tienda muestra los medios de pago y conserva producto y estado ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
-listado de categor├¡as incluye 0 para volver al men├║ principal ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-cada estado ofrece volver al men├║ y N funciona sin consultar Laravel ...
+Consultar productos muestra solo categorías sin navegar a productos ... [0m[32mok[0m [0m[38;5;245m(30ms)[0m
+la opción 1 del saludo abre categorías ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+fallo HTTP devuelve mensaje amigable y registra diagnóstico ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+saludos con mayúsculas y signos muestran el menú exacto sin consultar catálogo ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
+opciones 2 y 3 guardan el flujo y detalles y permiten volver al menú ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
+números inválidos mantienen el menú y el catálogo conserva su selección ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
+opción 1 maneja catálogo vacío y permite reintentar sin salir del menú ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+opción 1 maneja error de conexión y conserva el menú para reintentar ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+Hola → 1 muestra solo categorías principales y guarda el listado sin consultar products ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
+la etiqueta Explorar productos y comprar consulta solo categorías y conserva los IDs ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
+navega por orden e ID, vuelve con 0 y nunca consulta productos ... [0m[32mok[0m [0m[38;5;245m(24ms)[0m
+categoría → clases → subclases → productos sin saltar niveles ... [0m[32mok[0m [0m[38;5;245m(53ms)[0m
+elegir producto muestra ficha y 0 vuelve a la misma página del listado ... [0m[32mok[0m [0m[38;5;245m(26ms)[0m
+ficha sin campos opcionales muestra mensaje sin inventar información ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+páginas de 4 productos: M avanza, selección conserva número, N abre menú ... [0m[32mok[0m [0m[38;5;245m(40ms)[0m
+selección 1 consulta el ID del primer producto y muestra solo su detalle actualizado ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+Ref: P-<id> abre la ficha con precio y stock del servidor ... [0m[32mok[0m [0m[38;5;245m(535µs)[0m
+Ref: P-<id> de producto inactivo no abre la compra ... [0m[32mok[0m [0m[38;5;245m(290µs)[0m
+fallo del detalle conserva el listado y permite reintentar la selección ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+detalle muestra menú solicitado y permite volver con 3 o 4 ... [0m[32mok[0m [0m[38;5;245m(12ms)[0m
+Comprar ahora abre el menú de entrega y conserva producto y estado ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
+Recojo en tienda muestra los medios de pago y conserva producto y estado ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+listado de categorías incluye 0 para volver al menú principal ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+cada estado ofrece volver al menú y N funciona sin consultar Laravel ...
 [0m[38;5;245m------- post-test output -------[0m
 Error procesando mensaje del chatbot: EcommerceApiError: No se pudo conectar con la API consultando /productos?por_pagina=100
     at EcommerceApi.fetchData (file:///C:/Users/AREA%20DE%20SISTEMAS%20CM/Documents/ChatBot/chatbot-ecommerce/supabase/functions/_shared/api/ecommerce-api.ts:172:15)
@@ -144,142 +136,144 @@ Error procesando mensaje del chatbot: EcommerceApiError: No se pudo conectar con
   status: undefined
 }
 [0m[38;5;245m----- post-test output end -----[0m
-cada estado ofrece volver al men├║ y N funciona sin consultar Laravel ... [0m[32mok[0m [0m[38;5;245m(39ms)[0m
-mensajes vac├¡os y fallos de API tambi├®n ofrecen volver al men├║ ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-subclase sin productos permite elegir otra directamente y conserva el estado ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
-conversaci├│n anterior con productos vac├¡os interpreta el siguiente n├║mero como subclase ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
-opci├│n 5 env├¡a el enlace del producto seleccionado y conserva navegaci├│n ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+cada estado ofrece volver al menú y N funciona sin consultar Laravel ... [0m[32mok[0m [0m[38;5;245m(63ms)[0m
+mensajes vacíos y fallos de API también ofrecen volver al menú ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+subclase sin productos permite elegir otra directamente y conserva el estado ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+conversación anterior con productos vacíos interpreta el siguiente número como subclase ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+opción 5 envía el enlace del producto seleccionado y conserva navegación ... [0m[32mok[0m [0m[38;5;245m(11ms)[0m
 [0m[38;5;245mrunning 1 test from ./supabase/functions/_shared/conversation/context-store.test.ts[0m
-Supabase guarda y recupera el flujo de soporte entre instancias ... [0m[32mok[0m [0m[38;5;245m(76ms)[0m
+Supabase guarda y recupera el flujo de soporte entre instancias ... [0m[32mok[0m [0m[38;5;245m(119ms)[0m
 [0m[38;5;245mrunning 4 tests from ./supabase/functions/_shared/conversation/delivery-flow.test.ts[0m
-Delivery solicita direcci├│n y calcula precio con IGV m├ís S/ 6 de env├¡o ... [0m[32mok[0m [0m[38;5;245m(20ms)[0m
-Delivery comparte foto, DNI/RUC y boleta o factura con el flujo de recojo ... [0m[32mok[0m [0m[38;5;245m(18ms)[0m
-Delivery permite P y N mientras espera direcci├│n o pago ... [0m[32mok[0m [0m[38;5;245m(17ms)[0m
-Delivery no acepta direcci├│n vac├¡a ni fabrica totales si el precio es inv├ílido ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+Delivery solicita dirección y calcula precio con IGV más S/ 6 de envío ... [0m[32mok[0m [0m[38;5;245m(35ms)[0m
+Delivery comparte foto, DNI/RUC y boleta o factura con el flujo de recojo ... [0m[32mok[0m [0m[38;5;245m(29ms)[0m
+Delivery permite P y N mientras espera dirección o pago ... [0m[32mok[0m [0m[38;5;245m(31ms)[0m
+Delivery no acepta dirección vacía ni fabrica totales si el precio es inválido ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
 [0m[38;5;245mrunning 5 tests from ./supabase/functions/_shared/conversation/laravel.integration.test.ts[0m
-integraci├│n Laravel NLU: tienes ssd sin signos sale del visor de pedidos y responde seg├║n el cat├ílogo real ... [0m[33mignored[0m [0m[38;5;245m(0ms)[0m
-integraci├│n Laravel NLU: reconoce impresora dentro de un relato largo y lista nombres reales ... [0m[33mignored[0m [0m[38;5;245m(0ms)[0m
-integraci├│n Laravel NLU: nombre real abre el detalle y consulta precio actualizado ... [0m[33mignored[0m [0m[38;5;245m(0ms)[0m
-integraci├│n Laravel: Hola ÔåÆ 1 muestra las categor├¡as reales de ECOMMERCE_API_BASE_URL ... [0m[33mignored[0m [0m[38;5;245m(0ms)[0m
-integraci├│n Laravel: navega hasta la hoja de un producto real y muestra solo sus productos ... [0m[33mignored[0m [0m[38;5;245m(0ms)[0m
+integración Laravel NLU: tienes ssd sin signos sale del visor de pedidos y responde según el catálogo real ... [0m[33mignored[0m [0m[38;5;245m(0ms)[0m
+integración Laravel NLU: reconoce impresora dentro de un relato largo y lista nombres reales ... [0m[33mignored[0m [0m[38;5;245m(0ms)[0m
+integración Laravel NLU: nombre real abre el detalle y consulta precio actualizado ... [0m[33mignored[0m [0m[38;5;245m(0ms)[0m
+integración Laravel: Hola → 1 muestra las categorías reales de ECOMMERCE_API_BASE_URL ... [0m[33mignored[0m [0m[38;5;245m(0ms)[0m
+integración Laravel: navega hasta la hoja de un producto real y muestra solo sus productos ... [0m[33mignored[0m [0m[38;5;245m(0ms)[0m
 [0m[38;5;245mrunning 11 tests from ./supabase/functions/_shared/conversation/order-flow.test.ts[0m
-ejemplo: un c├│digo PED abre exactamente el pedido solicitado ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
-otros pedidos conserva orden e IDs y elegir 2 abre la laptop PED-000126 ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
-reporte y asesor├¡a se vinculan al pedido, 0 y N regresan al men├║ ... [0m[32mok[0m [0m[38;5;245m(15ms)[0m
-b├║squeda inv├ílida o inexistente no inventa un pedido ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-disabled desactiva expl├¡citamente los pedidos de ejemplo ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-DNI num├®rico abre el pedido m├ís reciente, sin interpretarlo como c├│digo PED ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
-DNI: ├║ltimo pedido aunque est├® entregado, lista solo pendientes y selecciona el ID filtrado ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
-DNI sin pendientes mantiene la salida al men├║ y no permite seleccionar pedidos cerrados ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
-entrada inv├ílida muestra el motivo y no solo repite la pregunta ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-PED-000125 abre el ejemplo directamente y desde otro pedido ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-sin variable de entorno PED-000125 devuelve el ejemplo solicitado ... [0m[32mok[0m [0m[38;5;245m(832┬Ás)[0m
+ejemplo: un código PED abre exactamente el pedido solicitado ... [0m[32mok[0m [0m[38;5;245m(13ms)[0m
+otros pedidos conserva orden e IDs y elegir 2 abre la laptop PED-000126 ... [0m[32mok[0m [0m[38;5;245m(20ms)[0m
+reporte y asesoría se vinculan al pedido, 0 y N regresan al menú ... [0m[32mok[0m [0m[38;5;245m(43ms)[0m
+búsqueda inválida o inexistente no inventa un pedido ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
+disabled desactiva explícitamente los pedidos de ejemplo ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
+DNI numérico abre el pedido más reciente, sin interpretarlo como código PED ... [0m[32mok[0m [0m[38;5;245m(35ms)[0m
+DNI: último pedido aunque esté entregado, lista solo pendientes y selecciona el ID filtrado ... [0m[32mok[0m [0m[38;5;245m(23ms)[0m
+DNI sin pendientes mantiene la salida al menú y no permite seleccionar pedidos cerrados ... [0m[32mok[0m [0m[38;5;245m(16ms)[0m
+entrada inválida muestra el motivo y no solo repite la pregunta ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+PED-000125 abre el ejemplo directamente y desde otro pedido ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+sin variable de entorno PED-000125 devuelve el ejemplo solicitado ... [0m[32mok[0m [0m[38;5;245m(807µs)[0m
 [0m[38;5;245mrunning 8 tests from ./supabase/functions/_shared/conversation/payment-flow.test.ts[0m
-foto y DNI en cualquier orden solicitan tipo de comprobante y guardan pago pendiente ... [0m[32mok[0m [0m[38;5;245m(18ms)[0m
-no avanza sin captura y documento v├ílidos, no confirma pagos por texto ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
-RUC permite boleta o factura y DNI rechaza la opci├│n de factura escrita ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
-resumen agradece con emojis sin afirmar una verificaci├│n que no existe ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-recojo y delivery muestran el texto solicitado con DNI o RUC sin conceder aprobaci├│n interna ... [0m[32mok[0m [0m[38;5;245m(15ms)[0m
-una captura o documento diferente descarta la aprobaci├│n del comprobante anterior ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-sesi├│n antigua de factura conserva la captura de RUC y aprobaci├│n manual ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
-rastreo resume esta compra y conserva aprobaci├│n manual sin usar un pedido anterior ... [0m[32mok[0m [0m[38;5;245m(16ms)[0m
+foto y DNI en cualquier orden solicitan tipo de comprobante y guardan pago pendiente ... [0m[32mok[0m [0m[38;5;245m(36ms)[0m
+no avanza sin captura y documento válidos, no confirma pagos por texto ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
+RUC permite boleta o factura y DNI rechaza la opción de factura escrita ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
+resumen agradece con emojis sin afirmar una verificación que no existe ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+recojo y delivery muestran el texto solicitado con DNI o RUC sin conceder aprobación interna ... [0m[32mok[0m [0m[38;5;245m(29ms)[0m
+una captura o documento diferente descarta la aprobación del comprobante anterior ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+sesión antigua de factura conserva la captura de RUC y aprobación manual ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
+rastreo resume esta compra y conserva aprobación manual sin usar un pedido anterior ... [0m[32mok[0m [0m[38;5;245m(38ms)[0m
 [0m[38;5;245mrunning 3 tests from ./supabase/functions/_shared/conversation/payment-methods.test.ts[0m
-los medios de pago reutilizan cuentas existentes sin iniciar una compra ni inventar otros m├®todos ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
-preguntar medios de pago conserva el estado, selecci├│n, direcci├│n y comprobante en cualquier flujo ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
-despu├®s de consultar c├│mo pagar contin├║an direcci├│n y boleta con DNI sin aprobar el pago ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
-[0m[38;5;245mrunning 15 tests from ./supabase/functions/_shared/nlu/catalog-search.test.ts[0m
-tolerancia por sonido y alias con error de escritura, sin confundir palabras cortas ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-sin├│nimos del rubro se llevan al t├®rmino del cat├ílogo ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+los medios de pago reutilizan cuentas existentes sin iniciar una compra ni inventar otros métodos ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+preguntar medios de pago conserva el estado, selección, dirección y comprobante en cualquier flujo ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+después de consultar cómo pagar continúan dirección y boleta con DNI sin aprobar el pago ... [0m[32mok[0m [0m[38;5;245m(12ms)[0m
+[0m[38;5;245mrunning 17 tests from ./supabase/functions/_shared/nlu/catalog-search.test.ts[0m
+tolerancia por sonido y alias con error de escritura, sin confundir palabras cortas ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+sinónimos del rubro se llevan al término del catálogo ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+sinónimos de foco, cámara y adaptador wifi se llevan al término del catálogo ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+ruteador, conmutador y micro sd encuentran los productos del catálogo de Render ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
 errores leves de tienes se eliminan como relleno sin alterar modelo ni capacidad ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-solo el nombre identifica y clasifica: cambiar descripci├│n, marca, categor├¡a, SKU y barras no altera resultados ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
-nombres din├ímicos admiten orden libre, prefijos, abreviaturas, tildes y errores sin diccionarios de tipos ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
-n├║meros y c├│digos se buscan dentro del nombre sin aproximar otros modelos ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-un nombre completo conserva sus palabras aunque incluya para o m├ís de diecis├®is t├®rminos ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
-identifica SSD dentro de relatos extensos y conserva marca, modelo y capacidad ... [0m[32mok[0m [0m[38;5;245m(102ms)[0m
-memoria RAM se identifica por el nombre y no devuelve memoria USB ni equipos que solo la mencionan ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
-normalizaci├│n t├®cnica conserva USB-C, M.2, NVMe, RTX 4060, DDR4 y DDR5 ... [0m[32mok[0m [0m[38;5;245m(497┬Ás)[0m
-frases equivalentes, plurales y sin├│nimos extraen el mismo tipo de producto ... [0m[32mok[0m [0m[38;5;245m(11ms)[0m
-entidades reales separan marca, identificador t├®cnico y capacidad sin inventar datos ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-c├│digos exactos, nombres y errores leves conservan prioridad y no aproximan modelos ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+solo el nombre identifica y clasifica: cambiar descripción, marca, categoría, SKU y barras no altera resultados ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
+nombres dinámicos admiten orden libre, prefijos, abreviaturas, tildes y errores sin diccionarios de tipos ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
+números y códigos se buscan dentro del nombre sin aproximar otros modelos ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+un nombre completo conserva sus palabras aunque incluya para o más de dieciséis términos ... [0m[32mok[0m [0m[38;5;245m(8ms)[0m
+identifica SSD dentro de relatos extensos y conserva marca, modelo y capacidad ... [0m[32mok[0m [0m[38;5;245m(182ms)[0m
+memoria RAM se identifica por el nombre y no devuelve memoria USB ni equipos que solo la mencionan ... [0m[32mok[0m [0m[38;5;245m(13ms)[0m
+normalización técnica conserva USB-C, M.2, NVMe, RTX 4060, DDR4 y DDR5 ... [0m[32mok[0m [0m[38;5;245m(274µs)[0m
+frases equivalentes, plurales y sinónimos extraen el mismo tipo de producto ... [0m[32mok[0m [0m[38;5;245m(17ms)[0m
+entidades reales separan marca, identificador técnico y capacidad sin inventar datos ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+códigos exactos, nombres y errores leves conservan prioridad y no aproximan modelos ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
 no admite coincidencias solo por una palabra cuando otros atributos contradicen la consulta ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-los modelos y capacidades parecidos mantienen m├║ltiples coincidencias para aclaraci├│n ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+los modelos y capacidades parecidos mantienen múltiples coincidencias para aclaración ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
 [0m[38;5;245mrunning 8 tests from ./supabase/functions/_shared/nlu/intent-detector.test.ts[0m
-preguntas sobre c├│mo pagar reconocen variantes, signos y errores leves ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
-preguntas de productos, precios y afirmaciones de pago no se confunden con medios de pago ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
-variaciones y errores de escritura detectan categor├¡as, clases y subclases ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
-saludos con consultas, deseos y capacidades no se confunden con el men├║ ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-reconoce variaciones para listar categor├¡as ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-reconoce categor├¡a, precio y contexto de producto ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-no confunde palabras que contienen hola con saludos ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-reconoce la etiqueta del men├║ de exploraci├│n como listado de categor├¡as ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+preguntas sobre cómo pagar reconocen variantes, signos y errores leves ... [0m[32mok[0m [0m[38;5;245m(21ms)[0m
+preguntas de productos, precios y afirmaciones de pago no se confunden con medios de pago ... [0m[32mok[0m [0m[38;5;245m(19ms)[0m
+variaciones y errores de escritura detectan categorías, clases y subclases ... [0m[32mok[0m [0m[38;5;245m(5ms)[0m
+saludos con consultas, deseos y capacidades no se confunden con el menú ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+reconoce variaciones para listar categorías ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+reconoce categoría, precio y contexto de producto ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+no confunde palabras que contienen hola con saludos ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+reconoce la etiqueta del menú de exploración como listado de categorías ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
 [0m[38;5;245mrunning 2 tests from ./supabase/functions/_shared/performance-log.test.ts[0m
-mediciones habilitadas conservan resultado/error y registran solo etapa, tiempo y estado ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
-mediciones deshabilitadas no generan logs ni repiten la operaci├│n ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+mediciones habilitadas conservan resultado/error y registran solo etapa, tiempo y estado ... [0m[32mok[0m [0m[38;5;245m(12ms)[0m
+mediciones deshabilitadas no generan logs ni repiten la operación ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
 [0m[38;5;245mrunning 1 test from ./supabase/functions/_shared/whatsapp/catalog-nlu-webhook.test.ts[0m
-NLU firmado conserva textos, listas antiguas, botones, deduplicaci├│n y firma de Meta ...
+NLU firmado conserva textos, listas antiguas, botones, deduplicación y firma de Meta ...
 [0m[38;5;245m------- post-test output -------[0m
 {"evento":"busqueda_sin_resultado","terminos":["palabrasecreta"],"categoria":null}
 [0m[38;5;245m----- post-test output end -----[0m
-NLU firmado conserva textos, listas antiguas, botones, deduplicaci├│n y firma de Meta ... [0m[32mok[0m [0m[38;5;245m(71ms)[0m
+NLU firmado conserva textos, listas antiguas, botones, deduplicación y firma de Meta ... [0m[32mok[0m [0m[38;5;245m(107ms)[0m
 [0m[38;5;245mrunning 2 tests from ./supabase/functions/_shared/whatsapp/delivery-menu.test.ts[0m
-entrega presenta recojo, delivery y men├║ como tres botones sin repetir opciones en el texto ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-botones de entrega firmados conservan producto y activan recojo, direcci├│n o men├║ principal ... [0m[32mok[0m [0m[38;5;245m(21ms)[0m
+entrega presenta recojo, delivery y menú como tres botones sin repetir opciones en el texto ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+botones de entrega firmados conservan producto y activan recojo, dirección o menú principal ... [0m[32mok[0m [0m[38;5;245m(28ms)[0m
 [0m[38;5;245mrunning 2 tests from ./supabase/functions/_shared/whatsapp/delivery-navigation-menu.test.ts[0m
-direcci├│n y pago de delivery ofrecen dos botones que conservan la navegaci├│n firmada ... [0m[32mok[0m [0m[38;5;245m(40ms)[0m
-delivery extenso conserva todos los datos antes de los dos botones ... [0m[32mok[0m [0m[38;5;245m(521┬Ás)[0m
+dirección y pago de delivery ofrecen dos botones que conservan la navegación firmada ... [0m[32mok[0m [0m[38;5;245m(63ms)[0m
+delivery extenso conserva todos los datos antes de los dos botones ... [0m[32mok[0m [0m[38;5;245m(315µs)[0m
 [0m[38;5;245mrunning 10 tests from ./supabase/functions/_shared/whatsapp/interactive-menu.test.ts[0m
-men├║ principal muestra texto original completo y tres botones directos sin Ver opciones ... [0m[32mok[0m [0m[38;5;245m(10ms)[0m
+menú principal muestra texto original completo y tres botones directos sin Ver opciones ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
 saludo extenso conserva el mensaje completo antes de los tres botones directos ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-categor├¡as conserva los nombres y muestra solo el bot├│n Regresar al men├║ ... [0m[32mok[0m [0m[38;5;245m(719┬Ás)[0m
-categor├¡as extensas conservan su texto y el cat├ílogo vac├¡o tambi├®n ofrece bot├│n de men├║ ... [0m[32mok[0m [0m[38;5;245m(540┬Ás)[0m
-clases y subclases mantienen nombres y muestran dos botones de navegaci├│n ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-subclases vac├¡as y extensas conservan su aviso y navegaci├│n ... [0m[32mok[0m [0m[38;5;245m(285┬Ás)[0m
-detalle muestra las seis acciones en una sola lista M├ís opciones y conserva datos y horario ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
-detalle extenso se conserva completo antes del men├║ con cuerpo limitado ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
-textos con regreso al men├║ usan bot├│n y men├║s incompatibles sin esa opci├│n conservan texto ... [0m[32mok[0m [0m[38;5;245m(660┬Ás)[0m
-identificadores interactivos admiten ├║nicamente comandos propios ... [0m[32mok[0m [0m[38;5;245m(217┬Ás)[0m
+categorías conserva los nombres y muestra solo el botón Regresar al menú ... [0m[32mok[0m [0m[38;5;245m(704µs)[0m
+categorías extensas conservan su texto y el catálogo vacío también ofrece botón de menú ... [0m[32mok[0m [0m[38;5;245m(371µs)[0m
+clases y subclases mantienen nombres y muestran dos botones de navegación ... [0m[32mok[0m [0m[38;5;245m(927µs)[0m
+subclases vacías y extensas conservan su aviso y navegación ... [0m[32mok[0m [0m[38;5;245m(253µs)[0m
+detalle muestra las seis acciones en una sola lista Más opciones y conserva datos y horario ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
+detalle extenso se conserva completo antes del menú con cuerpo limitado ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
+textos con regreso al menú usan botón y menús incompatibles sin esa opción conservan texto ... [0m[32mok[0m [0m[38;5;245m(613µs)[0m
+identificadores interactivos admiten únicamente comandos propios ... [0m[32mok[0m [0m[38;5;245m(143µs)[0m
 [0m[38;5;245mrunning 4 tests from ./supabase/functions/_shared/whatsapp/interactive-webhook.test.ts[0m
-clases enviadas a WhatsApp no repiten Regresar a categor├¡as dentro del mensaje ... [0m[32mok[0m [0m[38;5;245m(20ms)[0m
-Hola ÔåÆ 1 env├¡a categor├¡as con bot├│n Regresar al men├║ y pulsarlo vuelve al inicio ... [0m[32mok[0m [0m[38;5;245m(17ms)[0m
-extrae respuestas oficiales por id y conserva comandos de texto ... [0m[32mok[0m [0m[38;5;245m(275┬Ás)[0m
-webhook firmado env├¡a men├║ nativo, deduplica y comprar mantiene el estado existente ... [0m[32mok[0m [0m[38;5;245m(6ms)[0m
+clases enviadas a WhatsApp no repiten Regresar a categorías dentro del mensaje ... [0m[32mok[0m [0m[38;5;245m(20ms)[0m
+Hola → 1 envía categorías con botón Regresar al menú y pulsarlo vuelve al inicio ... [0m[32mok[0m [0m[38;5;245m(19ms)[0m
+extrae respuestas oficiales por id y conserva comandos de texto ... [0m[32mok[0m [0m[38;5;245m(237µs)[0m
+webhook firmado envía menú nativo, deduplica y comprar mantiene el estado existente ... [0m[32mok[0m [0m[38;5;245m(11ms)[0m
 [0m[38;5;245mrunning 3 tests from ./supabase/functions/_shared/whatsapp/main-menu-navigation.test.ts[0m
-todos los mensajes con regreso al men├║ ofrecen un bot├│n sin duplicar la opci├│n textual ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-el regreso gen├®rico conserva mensajes largos y no convierte otras opciones de navegaci├│n ... [0m[32mok[0m [0m[38;5;245m(234┬Ás)[0m
-el regreso gen├®rico re├║ne opciones repetidas sin inventar comandos ... [0m[32mok[0m [0m[38;5;245m(283┬Ás)[0m
+todos los mensajes con regreso al menú ofrecen un botón sin duplicar la opción textual ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+el regreso genérico conserva mensajes largos y no convierte otras opciones de navegación ... [0m[32mok[0m [0m[38;5;245m(453µs)[0m
+el regreso genérico reúne opciones repetidas sin inventar comandos ... [0m[32mok[0m [0m[38;5;245m(305µs)[0m
 [0m[38;5;245mrunning 6 tests from ./supabase/functions/_shared/whatsapp/meta-webhook.test.ts[0m
-verifica el challenge GET de Meta ... [0m[32mok[0m [0m[38;5;245m(9ms)[0m
-valida X-Hub-Signature-256 sobre el cuerpo original ... [0m[32mok[0m [0m[38;5;245m(4ms)[0m
-conserva la extracci├│n de texto e ignora estados ... [0m[32mok[0m [0m[38;5;245m(422┬Ás)[0m
-encola la recepci├│n, responde r├ípido y deduplica por message.id ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+verifica el challenge GET de Meta ... [0m[32mok[0m [0m[38;5;245m(11ms)[0m
+valida X-Hub-Signature-256 sobre el cuerpo original ... [0m[32mok[0m [0m[38;5;245m(3ms)[0m
+conserva la extracción de texto e ignora estados ... [0m[32mok[0m [0m[38;5;245m(272µs)[0m
+encola la recepción, responde rápido y deduplica por message.id ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
 webhook firmado recibe foto, conserva metadata en payload y luego solicita comprobante ... [0m[32mok[0m [0m[38;5;245m(13ms)[0m
-extrae la foto con DNI en caption y descarta imagen sin id ... [0m[32mok[0m [0m[38;5;245m(297┬Ás)[0m
+extrae la foto con DNI en caption y descarta imagen sin id ... [0m[32mok[0m [0m[38;5;245m(195µs)[0m
 [0m[38;5;245mrunning 3 tests from ./supabase/functions/_shared/whatsapp/order-lookup-menu.test.ts[0m
-consulta de pedidos muestra un bot├│n de men├║ sin repetir la opci├│n en el texto ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-pedidos firmados: c├│digo conserva tres botones y DNI ofrece ver pendientes en una lista ... [0m[32mok[0m [0m[38;5;245m(39ms)[0m
-detalle largo conserva todos los datos y separa ├║nicamente sus tres botones ... [0m[32mok[0m [0m[38;5;245m(490┬Ás)[0m
+consulta de pedidos muestra un botón de menú sin repetir la opción en el texto ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+pedidos firmados: código conserva tres botones y DNI ofrece ver pendientes en una lista ... [0m[32mok[0m [0m[38;5;245m(52ms)[0m
+detalle largo conserva todos los datos y separa únicamente sus tres botones ... [0m[32mok[0m [0m[38;5;245m(246µs)[0m
 [0m[38;5;245mrunning 1 test from ./supabase/functions/_shared/whatsapp/payment-methods-menu.test.ts[0m
-WhatsApp responde medios de pago con bot├│n de men├║, conserva la selecci├│n y valida la firma ... [0m[32mok[0m [0m[38;5;245m(21ms)[0m
+WhatsApp responde medios de pago con botón de menú, conserva la selección y valida la firma ... [0m[32mok[0m [0m[38;5;245m(24ms)[0m
 [0m[38;5;245mrunning 1 test from ./supabase/functions/_shared/whatsapp/pickup-payment-menu.test.ts[0m
-pago en tienda conserva cuentas, usa emojis y permite ir al men├║ con un bot├│n ... [0m[32mok[0m [0m[38;5;245m(7ms)[0m
+pago en tienda conserva cuentas, usa emojis y permite ir al menú con un botón ... [0m[32mok[0m [0m[38;5;245m(11ms)[0m
 [0m[38;5;245mrunning 3 tests from ./supabase/functions/_shared/whatsapp/product-menu.test.ts[0m
-listado real conserva cuatro productos y muestra solo tres botones sin duplicar texto ... [0m[32mok[0m [0m[38;5;245m(20ms)[0m
+listado real conserva cuatro productos y muestra solo tres botones sin duplicar texto ... [0m[32mok[0m [0m[38;5;245m(46ms)[0m
 listados extensos conservan datos completos antes de los controles limitados a 1024 caracteres ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-los tres botones firmados paginan y regresan al nivel correcto conservando el contexto ... [0m[32mok[0m [0m[38;5;245m(27ms)[0m
+los tres botones firmados paginan y regresan al nivel correcto conservando el contexto ... [0m[32mok[0m [0m[38;5;245m(50ms)[0m
 [0m[38;5;245mrunning 3 tests from ./supabase/functions/_shared/whatsapp/receipt-menu.test.ts[0m
-men├║ de comprobantes largo conserva la informaci├│n y ofrece solo boleta, factura y men├║ ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
-mensajes extensos conservan informaci├│n, resumen con dos botones y rastreo solo con men├║ ... [0m[32mok[0m [0m[38;5;245m(633┬Ás)[0m
-foto y documento ofrecen comprobantes permitidos y el agradecimiento permite rastrear o ir al men├║ ... [0m[32mok[0m [0m[38;5;245m(81ms)[0m
+menú de comprobantes largo conserva la información y ofrece solo boleta, factura y menú ... [0m[32mok[0m [0m[38;5;245m(2ms)[0m
+mensajes extensos conservan información, resumen con dos botones y rastreo solo con menú ... [0m[32mok[0m [0m[38;5;245m(997µs)[0m
+foto y documento ofrecen comprobantes permitidos y el agradecimiento permite rastrear o ir al menú ... [0m[32mok[0m [0m[38;5;245m(108ms)[0m
 [0m[38;5;245mrunning 3 tests from ./supabase/functions/_shared/whatsapp/search-menu.test.ts[0m
-b├║squeda sin coincidencias conserva el aviso y ofrece un ├║nico bot├│n Ir al men├║ principal ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
-aviso de b├║squeda extenso conserva el texto y el bot├│n sin usar instrucciones de pago ... [0m[32mok[0m [0m[38;5;245m(399┬Ás)[0m
-tiene ssd sin resultados env├¡a bot├│n nativo y pulsarlo vuelve al men├║ con firma v├ílida ...
+búsqueda sin coincidencias conserva el aviso y ofrece un único botón Ir al menú principal ... [0m[32mok[0m [0m[38;5;245m(1ms)[0m
+aviso de búsqueda extenso conserva el texto y el botón sin usar instrucciones de pago ... [0m[32mok[0m [0m[38;5;245m(301µs)[0m
+tiene ssd sin resultados envía botón nativo y pulsarlo vuelve al menú con firma válida ...
 [0m[38;5;245m------- post-test output -------[0m
 {"evento":"busqueda_sin_resultado","terminos":["ssd"],"categoria":null}
 [0m[38;5;245m----- post-test output end -----[0m
-tiene ssd sin resultados env├¡a bot├│n nativo y pulsarlo vuelve al men├║ con firma v├ílida ... [0m[32mok[0m [0m[38;5;245m(25ms)[0m
+tiene ssd sin resultados envía botón nativo y pulsarlo vuelve al menú con firma válida ... [0m[32mok[0m [0m[38;5;245m(31ms)[0m
 [0m[38;5;245mrunning 1 test from ./supabase/functions/_shared/whatsapp/whatsapp-client.test.ts[0m
-cliente env├¡a botones y listas oficiales sin cambiar el env├¡o de texto ...
+cliente envía botones y listas oficiales sin cambiar el envío de texto ...
 [0m[38;5;245m------- post-test output -------[0m
 Intentando enviar respuesta a WhatsApp
 Estado de respuesta de WhatsApp: 200
@@ -292,10 +286,10 @@ Estado de respuesta de WhatsApp: 200
 Intentando enviar respuesta a WhatsApp
 Estado de respuesta de WhatsApp: 400
 [0m[38;5;245m----- post-test output end -----[0m
-cliente env├¡a botones y listas oficiales sin cambiar el env├¡o de texto ... [0m[32mok[0m [0m[38;5;245m(11ms)[0m
+cliente envía botones y listas oficiales sin cambiar el envío de texto ... [0m[32mok[0m [0m[38;5;245m(14ms)[0m
 [0m[38;5;245mrunning 2 tests from ./supabase/functions/_shared/whatsapp/whatsapp-event-store.test.ts[0m
-conserva deduplicaci├│n en el almacenamiento en memoria ... [0m[32mok[0m [0m[38;5;245m(677┬Ás)[0m
-expone diagn├│stico seguro cuando Supabase REST devuelve 503 ...
+conserva deduplicación en el almacenamiento en memoria ... [0m[32mok[0m [0m[38;5;245m(644µs)[0m
+expone diagnóstico seguro cuando Supabase REST devuelve 503 ...
 [0m[38;5;245m------- post-test output -------[0m
 Supabase REST error {
   operation: "enqueue",
@@ -304,20 +298,7 @@ Supabase REST error {
   resource: "/rest/v1/whatsapp_webhook_events"
 }
 [0m[38;5;245m----- post-test output end -----[0m
-expone diagn├│stico seguro cuando Supabase REST devuelve 503 ... [0m[32mok[0m [0m[38;5;245m(16ms)[0m
+expone diagnóstico seguro cuando Supabase REST devuelve 503 ... [0m[32mok[0m [0m[38;5;245m(19ms)[0m
 
-[0m[32mok[0m | 167 passed | 0 failed | 5 ignored [0m[38;5;245m(5s)[0m
+[0m[32mok[0m | 169 passed | 0 failed | 5 ignored [0m[38;5;245m(6s)[0m
 
-exit=0
-
-$ deno check supabase/functions/chatbot-webhook/index.ts supabase/functions/_shared/conversation/chatbot-service.ts supabase/functions/_shared/conversation/chatbot-service.test.ts
-deno : [0m[32mCheck[0m supabase/functions/chatbot-webhook/index.ts
-En línea: 5 Carácter: 1
-+ deno check supabase/functions/chatbot-webhook/index.ts supabase/funct ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: ([0m[32mCheck...ebhook/index.ts:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-[0m[32mCheck[0m supabase/functions/_shared/conversation/chatbot-service.ts
-[0m[32mCheck[0m supabase/functions/_shared/conversation/chatbot-service.test.ts
-exit=0

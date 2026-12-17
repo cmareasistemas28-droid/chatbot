@@ -187,6 +187,9 @@ export const PRODUCT_SYNONYMS: Record<string, string[]> = {
   foco: ["bombilla", "bombillo", "ampolleta"],
   camara: ["vigilancia", "cctv", "videovigilancia"],
   "adaptador wifi": ["antena wifi", "tarjeta wifi", "antena usb wifi"],
+  router: ["ruteador", "ruteadores"],
+  switch: ["conmutador", "conmutadores"],
+  microsd: ["micro", "sd"],
 };
 
 export const MAIN_MENU_WORDS = [
